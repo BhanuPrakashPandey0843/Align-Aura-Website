@@ -14,7 +14,7 @@
 
 ---
 
-# 📖 Overview
+#  Overview
 
 Align Aura is a complete redesign and redevelopment of the existing Align Aura website. The project aims to transform the current platform into a premium, elegant, and high-performance digital experience while preserving the client's existing brand identity, including its logo, colors, imagery, and content.
 
@@ -24,7 +24,7 @@ The proposed website includes six primary pages—Home, Who We Are, What We Offe
 
 ---
 
-# ✨ Features
+#  Features
 
 - Premium Editorial UI
 - Fully Responsive Design
@@ -47,7 +47,7 @@ The proposed website includes six primary pages—Home, Who We Are, What We Offe
 
 ---
 
-# 🚀 Tech Stack
+#  Tech Stack
 
 | Technology | Version |
 |------------|----------|
@@ -61,7 +61,7 @@ The proposed website includes six primary pages—Home, Who We Are, What We Offe
 
 ---
 
-# 📂 Project Structure
+#  Project Structure
 
 ```
 align-aura/
@@ -88,7 +88,7 @@ align-aura/
 
 ---
 
-# ⚙️ Prerequisites
+#  Prerequisites
 
 Install the following before running the project.
 
@@ -107,7 +107,7 @@ git --version
 
 ---
 
-# 🛠 Installation
+#  Installation
 
 Clone the repository
 
@@ -135,7 +135,7 @@ yarn
 
 ---
 
-# ▶️ Running the Project
+#  Running the Project
 
 Start the development server
 
@@ -157,7 +157,7 @@ http://localhost:3000
 
 ---
 
-# 📦 Build for Production
+#  Build for Production
 
 ```bash
 npm run build
@@ -171,7 +171,7 @@ npm run start
 
 ---
 
-# 📜 Available Scripts
+#  Available Scripts
 
 | Command | Description |
 |----------|-------------|
@@ -182,7 +182,7 @@ npm run start
 
 ---
 
-# 🔥 Firebase
+#  Firebase
 
 Firebase integration is planned for the following services:
 
@@ -211,7 +211,7 @@ NEXT_PUBLIC_FIREBASE_APP_ID=
 
 ---
 
-# 🎨 Design Principles
+#  Design Principles
 
 - Minimal
 - Premium
@@ -227,7 +227,7 @@ NEXT_PUBLIC_FIREBASE_APP_ID=
 
 ---
 
-# ⚡ Performance Goals
+#  Performance Goals
 
 Target Lighthouse Scores
 
@@ -251,7 +251,7 @@ Optimization Strategy
 
 ---
 
-# 🌍 Deployment
+#  Deployment
 
 The website is intended for deployment on **Hostinger** with a Next.js-compatible hosting environment, following the proposal's recommendation alongside Firebase for scalable services. :contentReference[oaicite:2]{index=2}
 
@@ -263,7 +263,7 @@ npm run build
 
 ---
 
-# 🧪 Code Quality
+#  Code Quality
 
 - TypeScript Strict Mode
 - ESLint
@@ -275,7 +275,7 @@ npm run build
 
 ---
 
-# 🔒 Environment Variables
+#  Environment Variables
 
 Never commit
 
@@ -294,7 +294,7 @@ for sharing required variables.
 
 ---
 
-# 🤝 Contributing
+#  Contributing
 
 1. Fork the repository.
 2. Create a feature branch.
@@ -324,7 +324,7 @@ for sharing required variables.
 
 ---
 
-# 👨‍💻 Author
+#  Author
 
 **Bhanu Pandey**
 
@@ -332,7 +332,7 @@ GitHub: **https://github.com/BhanuPrakashPandey0843**
 
 ---
 
-# 📄 License
+#  License
 
 This repository contains proprietary project code developed for the Align Aura website redesign. Unauthorized copying, redistribution, or commercial use is prohibited without prior written permission from the project owner.
 
