@@ -20,12 +20,12 @@ export function EmptyState({
   return (
     <div
       className={cn(
-        "flex flex-col items-center justify-center gap-4 rounded-[20px] border border-dashed border-border bg-card/40 px-8 py-16 text-center",
+        "flex flex-col items-center justify-center gap-4 rounded-[var(--radius-card)] border border-dashed border-border-strong bg-card/30 px-8 py-16 text-center",
         className
       )}
     >
       <span className="flex h-14 w-14 items-center justify-center rounded-full bg-primary/10">
-        <Icon className="h-6 w-6 text-primary" aria-hidden />
+        <Icon className="h-6 w-6 text-primary-light" aria-hidden />
       </span>
       <h3 className="font-heading text-xl text-foreground">{title}</h3>
       {description && (

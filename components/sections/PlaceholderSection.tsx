@@ -24,19 +24,21 @@ export function PlaceholderSection({
   children,
 }: PlaceholderSectionProps) {
   return (
-    <section className={cn("py-20 sm:py-28", tint && "bg-muted/40")}>
+    <section className={cn("relative py-20 sm:py-28", tint && "bg-muted")}>
+      {tint && <div aria-hidden className="section-divider absolute inset-x-0 top-0" />}
       <Container className="flex flex-col gap-12">
         <SectionHeading eyebrow={eyebrow} title={title} description={description} align={align} />
         <FadeIn>
           {children ?? (
             // Future implementation: replace with the real section content
             // (copy, imagery, cards, etc.) for this part of the page.
-            <div className="rounded-[20px] border border-dashed border-border bg-card/50 p-12 text-center font-sans text-sm text-muted-foreground">
+            <div className="rounded-[var(--radius-card)] border border-dashed border-border-strong bg-card/30 p-12 text-center font-sans text-sm text-muted-foreground">
               Content for &ldquo;{title}&rdquo; goes here.
             </div>
           )}
         </FadeIn>
       </Container>
+      {tint && <div aria-hidden className="section-divider absolute inset-x-0 bottom-0" />}
     </section>
   );
 }

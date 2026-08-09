@@ -23,17 +23,33 @@ export function ContactForm() {
 
   if (isSubmitted) {
     return (
-      <p className="text-sm text-muted-foreground">
-        Thank you for reaching out — we&apos;ll be in touch soon.
-      </p>
+      <div className="flex flex-col items-start gap-3 py-4">
+        <span className="flex h-12 w-12 items-center justify-center rounded-full bg-primary/10">
+          <svg
+            className="h-5 w-5 text-primary"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+            strokeWidth={2.5}
+            aria-hidden
+          >
+            <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
+          </svg>
+        </span>
+        <h3 className="font-heading text-xl text-foreground">Message sent</h3>
+        <p className="font-sans text-[15px] leading-relaxed text-muted-foreground">
+          Thank you for reaching out — we&apos;ll be in touch soon.
+        </p>
+      </div>
     );
   }
 
   return (
-    <form onSubmit={handleSubmit} className="flex flex-col gap-5">
+    <form onSubmit={handleSubmit} className="flex flex-col gap-6">
       <Input
         label="Name"
         name="name"
+        placeholder="Your full name"
         required
         value={values.name}
         onChange={(e) => setValues((prev) => ({ ...prev, name: e.target.value }))}
@@ -42,6 +58,7 @@ export function ContactForm() {
         label="Email"
         type="email"
         name="email"
+        placeholder="you@example.com"
         required
         value={values.email}
         onChange={(e) => setValues((prev) => ({ ...prev, email: e.target.value }))}
@@ -49,11 +66,12 @@ export function ContactForm() {
       <Textarea
         label="Message"
         name="message"
+        placeholder="Tell us what you'd like help with..."
         required
         value={values.message}
         onChange={(e) => setValues((prev) => ({ ...prev, message: e.target.value }))}
       />
-      <Button type="submit" isLoading={isSubmitting} className="w-full sm:w-fit">
+      <Button type="submit" isLoading={isSubmitting} size="lg" className="w-full sm:w-fit">
         Send Message
       </Button>
     </form>

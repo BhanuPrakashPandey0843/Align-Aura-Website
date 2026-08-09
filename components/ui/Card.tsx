@@ -5,9 +5,9 @@ export function Card({ className, ...props }: React.HTMLAttributes<HTMLDivElemen
   return (
     <div
       className={cn(
-        "rounded-[20px] bg-card text-card-foreground",
-        "shadow-[0_8px_30px_rgba(18,36,30,0.07)] transition-all duration-300 ease-out",
-        "hover:-translate-y-1 hover:shadow-[0_14px_40px_rgba(18,36,30,0.12)]",
+        "gradient-border relative rounded-[var(--radius-card)] border border-border bg-card/70 backdrop-blur-sm",
+        "shadow-[var(--shadow-elevated)] transition-all duration-300 ease-out",
+        "hover:-translate-y-1.5 hover:border-primary-light/40 hover:shadow-[var(--shadow-elevated-hover),var(--shadow-glow-aqua)]",
         className
       )}
       {...props}
@@ -23,7 +23,7 @@ export function CardTitle({ className, ...props }: React.HTMLAttributes<HTMLHead
   return (
     <h3
       className={cn(
-        "font-heading text-[26px] font-normal leading-tight text-foreground",
+        "font-heading text-[24px] font-normal leading-tight tracking-wide text-foreground",
         className
       )}
       {...props}
@@ -36,10 +36,7 @@ export function CardDescription({
   ...props
 }: React.HTMLAttributes<HTMLParagraphElement>) {
   return (
-    <p
-      className={cn("font-sans text-[17px] leading-relaxed text-muted-foreground", className)}
-      {...props}
-    />
+    <p className={cn("font-sans text-[16px] leading-relaxed text-muted-foreground", className)} {...props} />
   );
 }
 

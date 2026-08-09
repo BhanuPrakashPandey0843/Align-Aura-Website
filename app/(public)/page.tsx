@@ -1,7 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Hero } from "@/components/sections/Hero";
-import { PlaceholderSection } from "@/components/sections/PlaceholderSection";
+import { TrustBand } from "@/components/sections/TrustBand";
+import { FeaturedOfferings } from "@/components/sections/FeaturedOfferings";
+import { AboutPreview } from "@/components/sections/AboutPreview";
+import { Testimonials } from "@/components/sections/Testimonials";
+import { WisdomPreview } from "@/components/sections/WisdomPreview";
+import { FinalCta } from "@/components/sections/FinalCta";
 import { buttonVariants } from "@/components/ui/Button";
 import { PUBLIC_ROUTES } from "@/constants/routes";
 
@@ -32,35 +37,17 @@ export default function HomePage() {
         </div>
       </Hero>
 
-      {/* Future implementation: featured offerings / services overview */}
-      <PlaceholderSection
-        eyebrow="What We Offer"
-        title="A glimpse of our offerings"
-        description="Highlight the core services here — readings, consultations, courses, or whatever Align Aura provides."
-      />
+      <TrustBand />
 
-      {/* Future implementation: introduction to who we are, with imagery */}
-      <PlaceholderSection
-        eyebrow="Who We Are"
-        title="Rooted in tradition, guided by care"
-        description="A short introduction to the people and philosophy behind Align Aura."
-        tint
-      />
+      <FeaturedOfferings />
 
-      {/* Future implementation: featured blog posts / articles */}
-      <PlaceholderSection
-        eyebrow="Vedic Wisdom"
-        title="Recent reflections"
-        description="Surface the latest blog posts or Vedic wisdom articles here."
-      />
+      <AboutPreview />
 
-      {/* Future implementation: call to action to book / contact */}
-      <PlaceholderSection
-        title="Begin your journey"
-        description="A closing call-to-action inviting visitors to book a session or get in touch."
-        align="center"
-        tint
-      />
+      <Testimonials />
+
+      <WisdomPreview />
+
+      <FinalCta />
     </>
   );
 }

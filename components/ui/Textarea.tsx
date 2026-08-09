@@ -14,7 +14,7 @@ export const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(
     return (
       <div className="flex flex-col gap-1.5">
         {label && (
-          <label htmlFor={textareaId} className="text-sm font-medium">
+          <label htmlFor={textareaId} className="font-sans text-sm font-medium tracking-wide text-foreground/90">
             {label}
           </label>
         )}
@@ -24,19 +24,20 @@ export const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(
           rows={rows}
           aria-invalid={Boolean(error)}
           className={cn(
-            "w-full resize-y rounded-lg border border-border bg-background px-3.5 py-2.5 text-sm",
-            "placeholder:text-muted-foreground",
-            "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+            "w-full resize-y rounded-[var(--radius-input)] border border-border bg-background-deep/40 px-4 py-3 font-sans text-[15px] text-foreground",
+            "placeholder:text-muted-foreground/60",
+            "transition-all duration-200",
+            "focus-visible:outline-none focus-visible:border-primary-light focus-visible:shadow-[0_0_0_3px_rgba(37,171,142,0.22)]",
             "disabled:cursor-not-allowed disabled:opacity-60",
-            error && "border-destructive focus-visible:ring-destructive",
+            error && "border-destructive focus-visible:shadow-[0_0_0_3px_rgba(217,105,90,0.2)]",
             className
           )}
           {...props}
         />
         {error ? (
-          <p className="text-xs text-destructive">{error}</p>
+          <p className="font-sans text-xs text-destructive">{error}</p>
         ) : hint ? (
-          <p className="text-xs text-muted-foreground">{hint}</p>
+          <p className="font-sans text-xs text-muted-foreground">{hint}</p>
         ) : null}
       </div>
     );

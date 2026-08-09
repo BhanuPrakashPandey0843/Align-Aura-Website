@@ -19,14 +19,14 @@ export function AdminMobileSidebar({ isOpen, onClose }: AdminMobileSidebarProps)
         type="button"
         aria-label="Close menu"
         onClick={onClose}
-        className="absolute right-6 top-6 flex h-9 w-9 items-center justify-center rounded-full border border-border"
+        className="absolute right-6 top-6 flex h-9 w-9 items-center justify-center rounded-full border border-border text-foreground transition-colors hover:border-primary-light hover:text-primary-light"
       >
         <X className="h-4 w-4" aria-hidden />
       </button>
       <div className="mb-8">
-        <Logo />
-        <p className="mt-1 text-xs font-medium uppercase tracking-wide text-muted-foreground">
-          Admin
+        <Logo size="sm" />
+        <p className="mt-2 font-sans text-[11px] font-semibold uppercase tracking-[0.22em] text-accent">
+          Admin Console
         </p>
       </div>
       <AdminSidebarNav onNavigate={onClose} />
