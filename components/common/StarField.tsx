@@ -47,10 +47,10 @@ export function StarField({ count = 50, seed = 7, className }: StarFieldProps) {
             left: `${star.left}%`,
             width: `${star.size}px`,
             height: `${star.size}px`,
-            backgroundColor: star.isGold ? "#e6a13d" : "#eaf6f1",
+            backgroundColor: star.isGold ? "#c9963f" : "#25ab8e",
             boxShadow: star.isGold
-              ? "0 0 6px 1px rgba(230,161,61,0.7)"
-              : "0 0 5px 1px rgba(234,246,241,0.55)",
+            ? "0 0 6px 1px rgba(201,150,63,0.35)"
+            : "0 0 5px 1px rgba(37,171,142,0.3)",
             animationDelay: `${star.delay}s`,
             animationDuration: `${star.duration}s`,
           }}

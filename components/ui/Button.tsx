@@ -48,7 +48,7 @@ export function buttonVariants({
   className?: string;
 } = {}) {
   return cn(
-    "inline-flex items-center justify-center gap-2 rounded-[14px] font-semibold font-sans tracking-wide transition-all duration-300 ease-out",
+    "inline-flex items-center justify-center gap-2 rounded-[var(--radius-button)] font-semibold font-sans tracking-wide ease-premium transition-all duration-300",
     "hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.97]",
     "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
     VARIANT_CLASSES[variant],

@@ -48,7 +48,7 @@ export function Drawer({
             aria-modal="true"
             aria-label={title}
             className={cn(
-              "absolute top-0 h-full w-72 max-w-[85vw] border-l border-border bg-background-alt/95 p-6 shadow-[0_14px_40px_rgba(4,16,14,0.5)] backdrop-blur-xl",
+              "absolute top-0 h-full w-72 max-w-[85vw] border-l border-border bg-background/98 p-6 shadow-[0_14px_40px_rgba(15,43,40,0.14)] backdrop-blur-xl",
               side === "left" ? "left-0 rounded-r-[20px] border-l-0 border-r" : "right-0 rounded-l-[20px]",
               className
             )}

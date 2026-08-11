@@ -8,9 +8,17 @@ import { motion } from "motion/react";
 export function FadeInStagger({
   children,
   className,
+  staggerChildren = 0.08,
+  delayChildren = 0,
 }: {
   children: React.ReactNode;
   className?: string;
+  /** Gap between each child's reveal, in seconds. */
+  staggerChildren?: number;
+  /** Delay before the first child starts, in seconds — lets a grid pick
+   * up the reveal sequence after sibling elements (e.g. a heading or a
+   * featured card) that already animated in ahead of it. */
+  delayChildren?: number;
 }) {
   return (
     <motion.div
@@ -20,7 +28,7 @@ export function FadeInStagger({
       viewport={{ once: true, margin: "-80px" }}
       variants={{
         hidden: {},
-        visible: { transition: { staggerChildren: 0.08 } },
+        visible: { transition: { staggerChildren, delayChildren } },
       }}
     >
       {children}

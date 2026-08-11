@@ -14,7 +14,7 @@ export function FaqAccordion({ items }: { items: FaqItem[] }) {
   const [openIndex, setOpenIndex] = React.useState<number | null>(0);
 
   return (
-    <div className="flex flex-col divide-y divide-border overflow-hidden rounded-[var(--radius-card)] border border-border bg-card/60 backdrop-blur-sm">
+    <div className="flex flex-col divide-y divide-border overflow-hidden rounded-[var(--radius-card)] border border-border bg-card shadow-[var(--shadow-elevated)]">
       {items.map((item, index) => {
         const isOpen = openIndex === index;
         return (

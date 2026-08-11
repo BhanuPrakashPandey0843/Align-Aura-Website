@@ -5,9 +5,9 @@ export function Card({ className, ...props }: React.HTMLAttributes<HTMLDivElemen
   return (
     <div
       className={cn(
-        "gradient-border relative rounded-[var(--radius-card)] border border-border bg-card/70 backdrop-blur-sm",
-        "shadow-[var(--shadow-elevated)] transition-all duration-300 ease-out",
-        "hover:-translate-y-1.5 hover:border-primary-light/40 hover:shadow-[var(--shadow-elevated-hover),var(--shadow-glow-aqua)]",
+        "gradient-border relative rounded-[var(--radius-card)] border border-border bg-card",
+        "shadow-[var(--shadow-elevated)] ease-premium transition-all duration-400",
+        "hover:-translate-y-1 hover:border-primary-light/35 hover:shadow-[var(--shadow-elevated-hover),var(--shadow-glow-aqua)]",
         className
       )}
       {...props}

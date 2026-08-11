@@ -5,15 +5,20 @@ export interface InputProps extends React.InputHTMLAttributes<HTMLInputElement> 
   label?: string;
   error?: string;
   hint?: string;
+  /** Override the label's default text color — for use on non-standard (e.g. dark) surfaces. */
+  labelClassName?: string;
 }
 
 export const Input = React.forwardRef<HTMLInputElement, InputProps>(
-  ({ className, label, error, hint, id, ...props }, ref) => {
+  ({ className, label, error, hint, id, labelClassName, ...props }, ref) => {
     const inputId = id ?? props.name;
     return (
       <div className="flex flex-col gap-1.5">
         {label && (
-          <label htmlFor={inputId} className="font-sans text-sm font-medium tracking-wide text-foreground/90">
+          <label
+            htmlFor={inputId}
+            className={cn("font-sans text-sm font-medium tracking-wide text-foreground/90", labelClassName)}
+          >
             {label}
           </label>
         )}
@@ -22,12 +27,12 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
           id={inputId}
           aria-invalid={Boolean(error)}
           className={cn(
-            "h-12 w-full rounded-[var(--radius-input)] border border-border bg-background-deep/40 px-4 font-sans text-[15px] text-foreground",
+            "h-12 w-full rounded-[var(--radius-input)] border border-border bg-background-deep/70 px-4 font-sans text-[15px] text-foreground",
             "placeholder:text-muted-foreground/60",
-            "transition-all duration-200",
-            "focus-visible:outline-none focus-visible:border-primary-light focus-visible:shadow-[0_0_0_3px_rgba(37,171,142,0.22)]",
+            "ease-premium transition-all duration-200",
+            "focus-visible:outline-none focus-visible:border-primary focus-visible:bg-background focus-visible:shadow-[0_0_0_3px_rgba(37,171,142,0.14)]",
             "disabled:cursor-not-allowed disabled:opacity-60",
-            error && "border-destructive focus-visible:shadow-[0_0_0_3px_rgba(217,105,90,0.2)]",
+            error && "border-destructive focus-visible:border-destructive focus-visible:shadow-[0_0_0_3px_rgba(193,79,63,0.14)]",
             className
           )}
           {...props}

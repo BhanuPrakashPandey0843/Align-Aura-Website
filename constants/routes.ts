@@ -8,6 +8,9 @@ export const PUBLIC_ROUTES = {
   blog: "/blog",
   vedicWisdom: "/vedic-wisdom",
   contact: "/contact",
+  vastuConsultation: "/vastu-consultation",
+  numerologyReadings: "/numerology-readings",
+  numeroVastuReading: "/numero-vastu-reading",
 } as const;
 
 export const AUTH_ROUTES = {

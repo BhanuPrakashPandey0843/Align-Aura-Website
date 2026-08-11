@@ -6,7 +6,7 @@ import { Menu, X } from "lucide-react";
 import { motion } from "motion/react";
 import { cn } from "@/lib/utils";
 import { PUBLIC_NAV_LINKS } from "@/constants/nav-links";
-import { AUTH_ROUTES } from "@/constants/routes";
+import { AUTH_ROUTES, PUBLIC_ROUTES } from "@/constants/routes";
 import { useDisclosure } from "@/hooks/useDisclosure";
 import { Drawer } from "@/components/ui/Drawer";
 import { buttonVariants } from "@/components/ui/Button";
@@ -16,7 +16,7 @@ export function MobileNav() {
   const pathname = usePathname();
 
   return (
-    <div className="md:hidden">
+    <div className="lg:hidden">
       <button
         type="button"
         aria-label="Open menu"
@@ -68,6 +68,13 @@ export function MobileNav() {
           })}
         </motion.nav>
         <div className="mt-8 flex flex-col gap-3 px-3">
+          <Link
+            href={PUBLIC_ROUTES.contact}
+            onClick={close}
+            className={buttonVariants({ variant: "primary", className: "w-full" })}
+          >
+            Book a Reading
+          </Link>
           <Link
             href={AUTH_ROUTES.login}
             onClick={close}

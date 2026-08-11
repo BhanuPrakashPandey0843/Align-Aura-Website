@@ -7,14 +7,16 @@ import { cn } from "@/lib/utils";
 
 export interface LogoProps {
   className?: string;
-  /** Visual size of the mark. "sm" for compact contexts (mobile drawer), "lg" for footer / loading screen. */
-  size?: "sm" | "md" | "lg";
+  /** Visual size of the mark. "sm" for compact contexts (mobile drawer), "nav" for the main navbar, "lg"/"xl" for footer / loading screen. */
+  size?: "sm" | "md" | "nav" | "lg" | "xl";
 }
 
 const SIZE_CLASSES: Record<NonNullable<LogoProps["size"]>, string> = {
   sm: "h-9 w-28",
   md: "h-12 w-36",
+  nav: "h-14 w-44 sm:h-16 sm:w-52",
   lg: "h-20 w-56",
+  xl: "h-24 w-64",
 };
 
 export function Logo({ className, size = "md" }: LogoProps) {
@@ -37,7 +39,7 @@ export function Logo({ className, size = "md" }: LogoProps) {
         alt={SITE_NAME}
         fill
         priority
-        sizes="(max-width: 768px) 140px, 220px"
+        sizes="(max-width: 640px) 180px, (max-width: 1024px) 210px, 260px"
         className="object-contain object-left"
       />
     </Link>

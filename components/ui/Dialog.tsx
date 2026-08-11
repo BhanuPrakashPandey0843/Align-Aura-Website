@@ -33,7 +33,7 @@ export function Dialog({
   return (
     <Modal isOpen={isOpen} onClose={onClose} title={title}>
       {description && (
-        <p className="mb-6 text-sm text-muted-foreground">{description}</p>
+        <p className="mb-6 font-sans text-[15px] leading-relaxed text-muted-foreground">{description}</p>
       )}
       <div className="flex justify-end gap-3">
         <Button variant="outline" onClick={onClose}>
@@ -41,7 +41,7 @@ export function Dialog({
         </Button>
         <Button
           variant={isDestructive ? "primary" : "primary"}
-          className={isDestructive ? "bg-destructive text-white hover:opacity-90" : undefined}
+          className={isDestructive ? "bg-destructive text-destructive-foreground hover:opacity-90" : undefined}
           isLoading={isConfirming}
           onClick={onConfirm}
         >

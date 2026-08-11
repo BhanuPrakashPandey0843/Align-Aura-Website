@@ -2,52 +2,58 @@
 
 :root {
   /* ============================================================
-     AlignAura — Cosmic Luxury design tokens
-     A single, deliberate dark-teal + aqua + gold theme. No light/
-     dark switch: the mystical palette IS the brand, always on.
+     AlignAura — Premium Light design tokens
+     A single, deliberate premium-white foundation with the brand's
+     aqua + gold accents carried over unchanged. No light/dark switch:
+     this refined palette IS the brand, always on.
      ============================================================ */
 
   /* Backgrounds */
-  --background: #123e3d; /* Dark Teal — primary background */
-  --background-alt: #133f3e; /* Background Variation */
-  --background-deep: #155853; /* Deep Teal — panels, footer, elevated fields */
+  --background: #ffffff; /* Premium White — primary background */
+  --background-alt: #f7f9f8; /* Sophisticated cool off-white — alternating sections, footer */
+  --background-deep: #eef2f0; /* Slightly deeper off-white — elevated fields, admin surfaces */
 
-  --foreground: #f4f7f5; /* near-white, faint aqua tint — headings/body on dark */
+  --foreground: #11201d; /* Deep elegant teal-charcoal — headings/body on white */
 
-  --card: #10312f; /* slightly darker than bg so glass cards read as "raised glass" */
-  --card-foreground: #f4f7f5;
+  --card: #ffffff; /* Solid premium white — crisp cards with border + shadow do the work */
+  --card-foreground: #11201d;
 
-  --muted: #0e2b29; /* darker teal band for alternating sections */
-  --muted-foreground: #a9c4bd; /* soft aqua-grey body text */
+  --muted: #f5f8f7; /* Faint cool off-white band for alternating sections */
+  --muted-foreground: #56685f; /* Sophisticated warm-grey body text — passes AA on white */
 
-  --border: rgba(92, 183, 154, 0.16); /* Light Aqua, translucent */
-  --border-strong: rgba(92, 183, 154, 0.32);
-  --ring: #25ab8e;
+  --border: rgba(17, 32, 29, 0.08); /* Whisper-thin neutral border */
+  --border-strong: rgba(17, 32, 29, 0.16);
+  --ring: #1f8f76;
 
-  /* Primary — Aqua */
+  /* Primary — Aqua (brand color, unchanged) */
   --primary: #25ab8e;
-  --primary-hover: #2ec49f;
-  --primary-light: #5cb79a; /* Light Aqua — hover / borders / cards */
+  --primary-hover: #1f9880;
+  --primary-light: #1c8f77; /* Deepened for AA-safe text/links on white */
   --primary-foreground: #08201c;
 
-  --mint: #66c6a6; /* Mint Highlight — glow / small accents only */
+  --mint: #3f9d82; /* Mint accent — glow / small decorative accents only */
 
-  /* Accent — Gold */
-  --accent: #b58a37;
-  --accent-hover: #e6a13d; /* Orange Gold */
-  --accent-foreground: #0c1e1c;
+  /* Accent — Gold (brand color, unchanged in spirit, deepened for legibility on white) */
+  --accent: #9c7530;
+  --accent-hover: #c9963f;
+  --accent-foreground: #1c1105;
 
-  --destructive: #d9695a;
+  --destructive: #c14f3f;
   --destructive-foreground: #fdf6f2;
 
-  --radius-card: 22px;
-  --radius-button: 14px;
-  --radius-input: 14px;
+  --radius-card: 20px;
+  --radius-button: 12px;
+  --radius-input: 12px;
 
-  --shadow-elevated: 0 10px 34px rgba(4, 16, 14, 0.35);
-  --shadow-elevated-hover: 0 18px 48px rgba(4, 16, 14, 0.45);
-  --shadow-glow-aqua: 0 0 0 1px rgba(92, 183, 154, 0.25), 0 8px 30px rgba(37, 171, 142, 0.25);
-  --shadow-glow-gold: 0 0 0 1px rgba(181, 138, 55, 0.3), 0 8px 26px rgba(230, 161, 61, 0.2);
+  --shadow-elevated: 0 1px 2px rgba(15, 43, 40, 0.04), 0 12px 28px -8px rgba(15, 43, 40, 0.1);
+  --shadow-elevated-hover: 0 2px 6px rgba(15, 43, 40, 0.06), 0 22px 46px -10px rgba(15, 43, 40, 0.16);
+  --shadow-glow-aqua: 0 0 0 1px rgba(37, 171, 142, 0.16), 0 10px 26px -6px rgba(37, 171, 142, 0.18);
+  --shadow-glow-gold: 0 0 0 1px rgba(156, 117, 48, 0.18), 0 10px 22px -6px rgba(156, 117, 48, 0.16);
+  --shadow-nav: 0 8px 24px -6px rgba(15, 43, 40, 0.1), 0 2px 8px rgba(15, 43, 40, 0.04);
+
+  /* A slightly decelerated, "designed" easing curve used for premium
+     hover/press micro-interactions instead of the default linear/ease-out. */
+  --ease-premium: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 @theme inline {
@@ -86,13 +92,13 @@
   --font-mono: var(--font-geist-mono);
 }
 
-/* AlignAura is a single deliberate cosmic theme — it intentionally does not
-   flip to a separate light palette. Keeping this query but mirroring the
-   same tokens ensures next-themes' class/media toggling never breaks. */
+/* AlignAura is a single deliberate premium theme — it intentionally does
+   not flip to a separate dark palette. Keeping this query but mirroring
+   the same tokens ensures next-themes' class/media toggling never breaks. */
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #123e3d;
-    --foreground: #f4f7f5;
+    --background: #ffffff;
+    --foreground: #11201d;
   }
 }
 
@@ -126,7 +132,7 @@ h6 {
 
 ::selection {
   background: var(--primary);
-  color: var(--primary-foreground);
+  color: #ffffff;
 }
 
 :focus-visible {
@@ -144,7 +150,7 @@ h6 {
   background: var(--background);
 }
 ::-webkit-scrollbar-thumb {
-  background: var(--background-deep);
+  background: #d7e1de;
   border-radius: 999px;
   border: 2px solid var(--background);
 }
@@ -254,21 +260,87 @@ h6 {
   animation: shimmer 3.2s linear infinite;
 }
 
+@keyframes border-shimmer {
+  0% {
+    background-position: -150% 0;
+  }
+  100% {
+    background-position: 250% 0;
+  }
+}
+.animate-border-shimmer {
+  background-size: 250% 100%;
+  animation: border-shimmer 5s linear infinite;
+}
+
 @keyframes moon-glow {
   0%,
   100% {
     box-shadow:
-      0 0 40px 6px rgba(230, 161, 61, 0.25),
-      0 0 90px 20px rgba(230, 161, 61, 0.1);
+      0 0 40px 6px rgba(230, 161, 61, 0.2),
+      0 0 90px 20px rgba(230, 161, 61, 0.08);
   }
   50% {
     box-shadow:
-      0 0 55px 10px rgba(230, 161, 61, 0.35),
-      0 0 120px 30px rgba(230, 161, 61, 0.15);
+      0 0 55px 10px rgba(230, 161, 61, 0.3),
+      0 0 120px 30px rgba(230, 161, 61, 0.12);
   }
 }
 .animate-moon-glow {
   animation: moon-glow 5s ease-in-out infinite;
+}
+
+/* Very slow, quiet drift used behind the Journal/blog cover-art
+   placeholders so an image-less card still feels alive — soft light
+   moving across the panel rather than a static gradient. Two offset
+   speeds/directions per panel (drift + drift-slow) so the aqua and gold
+   washes never move in lockstep. */
+@keyframes cover-drift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: translate3d(2%, -2%, 0) scale(1.04);
+    opacity: 0.85;
+  }
+}
+.animate-cover-drift {
+  animation: cover-drift 11s ease-in-out infinite;
+}
+
+@keyframes cover-drift-slow {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: translate3d(-2%, 2%, 0) scale(1.05);
+    opacity: 0.78;
+  }
+}
+.animate-cover-drift-slow {
+  animation: cover-drift-slow 15s ease-in-out infinite;
+}
+
+/* Extremely slow "breathing" used for the Rudraksha atmospheric glyph in
+   FinalCta — a barely-perceptible scale + opacity shift, never a spin,
+   so the sacred object reads as quietly present rather than animated. */
+@keyframes breathe {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.85;
+  }
+  50% {
+    transform: scale(1.03);
+    opacity: 1;
+  }
+}
+.animate-breathe {
+  animation: breathe 16s ease-in-out infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -280,22 +352,22 @@ h6 {
   .animate-spin-reverse-slow,
   .animate-glow-pulse,
   .animate-shimmer,
-  .animate-moon-glow {
+  .animate-border-shimmer,
+  .animate-moon-glow,
+  .animate-cover-drift,
+  .animate-cover-drift-slow,
+  .animate-breathe {
     animation: none !important;
   }
 }
 
 /* ============================================================
-   Cosmic surface utilities
+   Premium surface utilities
    ============================================================ */
 
-/* Frosted glass panel over the dark teal backdrop */
+/* Frosted glass panel — soft, translucent white over tinted backdrops */
 .glass-panel {
-  background: linear-gradient(
-    180deg,
-    rgba(92, 183, 154, 0.09) 0%,
-    rgba(21, 88, 83, 0.35) 100%
-  );
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.86) 0%, rgba(247, 249, 248, 0.68) 100%);
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
   border: 1px solid var(--border);
@@ -315,9 +387,9 @@ h6 {
   padding: 1px;
   background: linear-gradient(
     135deg,
-    rgba(92, 183, 154, 0.55),
-    rgba(181, 138, 55, 0.4) 45%,
-    rgba(92, 183, 154, 0.15) 100%
+    rgba(37, 171, 142, 0.4),
+    rgba(156, 117, 48, 0.32) 45%,
+    rgba(37, 171, 142, 0.1) 100%
   );
   -webkit-mask:
     linear-gradient(#000 0 0) content-box,
@@ -332,7 +404,9 @@ h6 {
   opacity: 1;
 }
 
-/* Fine noise texture overlay — keeps large teal fields from looking flat */
+/* Fine noise texture overlay — keeps large white/off-white fields from
+   looking flat and generic. Multiply reads correctly on light surfaces
+   (overlay blend is a no-op against pure white). */
 .noise-overlay {
   position: relative;
 }
@@ -341,20 +415,20 @@ h6 {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  opacity: 0.05;
-  mix-blend-mode: overlay;
+  opacity: 0.035;
+  mix-blend-mode: multiply;
   background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
 }
 
 /* Gradient headline text */
 .text-gradient-gold {
-  background: linear-gradient(120deg, #e6a13d 0%, #b58a37 45%, #f2c873 75%, #e6a13d 100%);
+  background: linear-gradient(120deg, #c9963f 0%, #9c7530 45%, #dba956 75%, #c9963f 100%);
   background-clip: text;
   -webkit-background-clip: text;
   color: transparent;
 }
 .text-gradient-aqua {
-  background: linear-gradient(120deg, #66c6a6 0%, #25ab8e 50%, #5cb79a 100%);
+  background: linear-gradient(120deg, #3f9d82 0%, #25ab8e 50%, #1c8f77 100%);
   background-clip: text;
   -webkit-background-clip: text;
   color: transparent;
@@ -365,4 +439,9 @@ h6 {
   height: 1px;
   width: 100%;
   background: linear-gradient(90deg, transparent, var(--border-strong) 50%, transparent);
+}
+
+/* Shared premium easing — apply alongside transition-* utilities */
+.ease-premium {
+  transition-timing-function: var(--ease-premium);
 }

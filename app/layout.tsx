@@ -74,7 +74,7 @@ export default function RootLayout({
       <body className="flex min-h-full flex-col bg-background text-foreground">
         <ThemeProvider attribute="class" defaultTheme="dark" enableSystem={false} forcedTheme="dark">
           <SmoothScroll>{children}</SmoothScroll>
-          <Toaster richColors position="top-center" theme="dark" />
+          <Toaster richColors position="top-center" theme="light" />
         </ThemeProvider>
       </body>
     </html>

@@ -9,7 +9,7 @@ export function DesktopNav() {
   const pathname = usePathname();
 
   return (
-    <nav aria-label="Primary" className="hidden items-center gap-8 md:flex">
+    <nav aria-label="Primary" className="hidden items-center gap-7 lg:flex xl:gap-9">
       {PUBLIC_NAV_LINKS.map((link) => {
         const isActive =
           link.href === "/" ? pathname === "/" : pathname?.startsWith(link.href);
@@ -20,7 +20,7 @@ export function DesktopNav() {
             href={link.href}
             aria-current={isActive ? "page" : undefined}
             className={cn(
-              "group relative py-2 font-sans text-[15px] font-medium tracking-wide transition-colors",
+              "group relative whitespace-nowrap py-2 font-sans text-[12.5px] font-semibold uppercase tracking-[0.14em] transition-colors",
               isActive ? "text-primary-light" : "text-foreground/80 hover:text-primary-light"
             )}
           >
