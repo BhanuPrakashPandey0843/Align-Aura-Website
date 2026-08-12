@@ -156,7 +156,7 @@ export function HomeHero({ slides, interval = AUTOPLAY_MS_DEFAULT }: HomeHeroPro
                     className="group relative h-1.5 overflow-hidden rounded-full transition-all duration-500 ease-out"
                     style={{
                       width: selectedIndex === index ? 32 : 8,
-                      backgroundColor: selectedIndex === index ? "hsl(var(--accent))" : "hsl(var(--accent) / 0.2)",
+                      backgroundColor: selectedIndex === index ? "var(--accent)" : "rgba(156,117,48,0.22)",
                     }}
                   >
                     {selectedIndex === index && !prefersReducedMotion && !isHovering && (

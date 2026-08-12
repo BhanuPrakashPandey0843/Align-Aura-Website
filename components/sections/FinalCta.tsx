@@ -1,26 +1,87 @@
 import Link from "next/link";
 import { Container } from "@/components/common/Container";
 import { StarField } from "@/components/common/StarField";
-import { NumerologyMotif } from "@/components/common/ServiceMotifs";
-import { FadeInStagger, FadeInStaggerItem } from "@/components/animations/FadeInStagger";
+import { BeadDivider } from "@/components/blog/BeadDivider";
+import { FadeIn } from "@/components/animations/FadeIn";
 import { buttonVariants } from "@/components/ui/Button";
 import { cn } from "@/lib/utils";
 import { PUBLIC_ROUTES } from "@/constants/routes";
 
 // ============================================================
-// Closing "Begin Your Journey" CTA — the last emotional beat of the Home
-// page before the footer. Deliberately painted in the same dark-cosmic
-// palette as PremiumServices/Footer (rather than the light theme used
-// everywhere else) so this section and the footer read as one continuous
-// atmosphere instead of a light panel suddenly cutting to a dark one.
+// Closing "Begin Your Journey" section — the final chapter of the Home
+// page before the footer, split into two gateways: Vedic Wisdom (the
+// knowledge path) on the left, Contact Us (the personal path) on the
+// right. The background is the Hero's exact treatment — same white
+// base, same radial aqua wash, same faint geometric overlay — carried
+// straight down the page rather than an unrelated palette, and it only
+// deepens into the Footer's dark teal in the empty space *below* the
+// content, so the handoff between sections is a gradient, not a jump.
 // ============================================================
 
+// Sacred-geometry glyph for the Vedic Wisdom side — concentric rings,
+// a dashed orbit, and three overlapping triangles. Cooler/teal so it
+// reads as calm, architectural, intellectual.
+function GeometryMotif({ className }: { className?: string }) {
+  return (
+    <svg aria-hidden viewBox="0 0 300 300" className={cn("overflow-visible", className)} fill="none">
+      <circle cx="150" cy="150" r="120" stroke="currentColor" strokeWidth="1" opacity="0.4" />
+      <circle cx="150" cy="150" r="86" stroke="currentColor" strokeWidth="1" strokeDasharray="1.5 7" opacity="0.55" />
+      {[0, 60, 120].map((rotate) => (
+        <path
+          key={rotate}
+          d="M150 60 L226 195 L74 195 Z"
+          stroke="currentColor"
+          strokeWidth="1"
+          opacity="0.4"
+          transform={`rotate(${rotate} 150 150)`}
+        />
+      ))}
+      <circle cx="150" cy="150" r="34" stroke="currentColor" strokeWidth="1.2" opacity="0.65" />
+      <circle cx="150" cy="150" r="6" fill="currentColor" opacity="0.85" />
+    </svg>
+  );
+}
+
+// Radiating light-burst glyph for the Contact Us side — thin spokes and
+// two soft arcs, no orbiting geometry. Warmer/gold so it reads as
+// invitation and light rather than a diagram to study.
+function LightBurstMotif({ className }: { className?: string }) {
+  const spokeCount = 16;
+  return (
+    <svg aria-hidden viewBox="0 0 300 300" className={cn("overflow-visible", className)} fill="none">
+      <circle cx="150" cy="150" r="112" stroke="currentColor" strokeWidth="1" opacity="0.35" />
+      <circle cx="150" cy="150" r="70" stroke="currentColor" strokeWidth="1" strokeDasharray="0.5 6" opacity="0.5" />
+      {Array.from({ length: spokeCount }).map((_, i) => {
+        const angle = (2 * Math.PI * i) / spokeCount;
+        const inner = 46;
+        const outer = i % 2 === 0 ? 132 : 118;
+        const x1 = 150 + Math.cos(angle) * inner;
+        const y1 = 150 + Math.sin(angle) * inner;
+        const x2 = 150 + Math.cos(angle) * outer;
+        const y2 = 150 + Math.sin(angle) * outer;
+        return (
+          <line
+            key={i}
+            x1={x1}
+            y1={y1}
+            x2={x2}
+            y2={y2}
+            stroke="currentColor"
+            strokeWidth="1"
+            opacity={i % 2 === 0 ? 0.55 : 0.3}
+          />
+        );
+      })}
+      <circle cx="150" cy="150" r="30" stroke="currentColor" strokeWidth="1.2" opacity="0.6" />
+      <circle cx="150" cy="150" r="6" fill="currentColor" opacity="0.9" />
+    </svg>
+  );
+}
+
 // Rudraksha-inspired soft-focus glyph — a large seed silhouette with
-// faint meridian "mukhi" grooves (the ridged lines that run pole-to-pole
-// on an actual rudraksha bead), rendered as thin line art rather than a
-// literal photo/illustration. Blurred and set at very low opacity in the
-// section background so it reads as a quiet atmospheric presence, not a
-// picture pasted behind the text.
+// faint meridian "mukhi" grooves, rendered as thin line art. Used here
+// as a barely-there atmospheric presence behind the divider, shared by
+// both halves rather than claimed by either one.
 function RudrakshaGlow({ className }: { className?: string }) {
   const grooveCount = 9;
   return (
@@ -48,129 +109,150 @@ function RudrakshaGlow({ className }: { className?: string }) {
   );
 }
 
-// Abstract sacred-geometry glyph for the right side of the CTA —
-// deliberately different in form, weight and palette from the left-side
-// numerology diagram (three overlapping triangles instead of numbered
-// nodes) so the two sides frame the content without mirroring each other.
-function RadiantGeometryMotif({ className }: { className?: string }) {
-  return (
-    <svg aria-hidden viewBox="0 0 300 300" className={cn("overflow-visible", className)} fill="none">
-      <circle cx="150" cy="150" r="120" stroke="currentColor" strokeWidth="1" opacity="0.4" />
-      <circle cx="150" cy="150" r="86" stroke="currentColor" strokeWidth="1" strokeDasharray="1.5 7" opacity="0.55" />
-      {[0, 60, 120].map((rotate) => (
-        <path
-          key={rotate}
-          d="M150 60 L226 195 L74 195 Z"
-          stroke="currentColor"
-          strokeWidth="1"
-          opacity="0.4"
-          transform={`rotate(${rotate} 150 150)`}
-        />
-      ))}
-      <circle cx="150" cy="150" r="34" stroke="currentColor" strokeWidth="1.2" opacity="0.65" />
-      <circle cx="150" cy="150" r="6" fill="currentColor" opacity="0.85" />
-    </svg>
-  );
-}
-
 export function FinalCta() {
   return (
-    <section className="relative overflow-hidden bg-[linear-gradient(180deg,#0d2822_0%,#123e3d_70%,#123e3d_100%)] py-28 sm:py-32">
-      {/* ---------------- background atmosphere ---------------- */}
+    <section className="relative overflow-hidden bg-white py-24 sm:py-32">
+      {/* ---------------- Hero's exact background treatment ---------------- */}
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_70%_60%_at_50%_15%,rgba(37,171,142,0.16),transparent_60%)]"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_70%_55%_at_82%_0%,rgba(37,171,142,0.08),transparent_60%)]"
       />
       <div
         aria-hidden
-        className="animate-glow-pulse pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_55%_55%_at_50%_105%,rgba(201,150,63,0.16),transparent_65%)]"
+        className="pointer-events-none absolute inset-0 opacity-[0.03]"
+        style={{
+          backgroundImage: `
+            radial-gradient(circle at 20% 50%, rgba(37,171,142,0.1) 0%, transparent 50%),
+            repeating-linear-gradient(45deg, transparent, transparent 2px, rgba(37,171,142,0.05) 2px, rgba(37,171,142,0.05) 4px)
+          `,
+        }}
       />
-      <StarField count={14} seed={91} className="opacity-60" />
+      {/* A quiet warm wash toward the Contact side, echoing the invitation
+          without breaking from the Hero's palette. */}
       <div
         aria-hidden
-        className="animate-float-slow pointer-events-none absolute -top-10 left-[4%] h-56 w-56 rounded-full bg-primary/[0.1] blur-[100px]"
-      />
-      <div
-        aria-hidden
-        className="animate-float-slower pointer-events-none absolute -bottom-16 right-[6%] h-64 w-64 rounded-full bg-accent/[0.1] blur-[110px]"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_60%_50%_at_82%_35%,rgba(156,117,48,0.05),transparent_60%)]"
       />
 
-      {/* Rudraksha — centered, soft-focus, barely-there */}
+      <StarField count={16} seed={77} className="opacity-40" />
+
+      {/* Rudraksha — centered behind the divider, barely-there */}
       <div
         aria-hidden
-        className="animate-breathe pointer-events-none absolute left-1/2 top-1/2 h-[480px] w-[480px] -translate-x-1/2 -translate-y-1/2 opacity-[0.16] blur-[6px] sm:h-[600px] sm:w-[600px]"
+        className="animate-breathe pointer-events-none absolute left-1/2 top-[58%] hidden h-[420px] w-[420px] -translate-x-1/2 -translate-y-1/2 opacity-[0.07] blur-[8px] lg:block xl:h-[520px] xl:w-[520px]"
       >
         <RudrakshaGlow className="h-full w-full" />
       </div>
 
       <Container className="relative">
-        <div className="grid items-center gap-12 lg:grid-cols-[1fr_minmax(0,640px)_1fr] lg:gap-6">
-          {/* Left — numerology diagram */}
+        {/* Eyebrow */}
+        <FadeIn className="flex flex-col items-center gap-5 text-center">
+          <span className="inline-flex w-fit items-center gap-3">
+            <span aria-hidden className="h-px w-8 bg-gradient-to-r from-transparent to-accent/70" />
+            <span className="inline-flex items-center gap-2 font-sans text-xs font-semibold uppercase tracking-[0.32em] text-accent">
+              <span aria-hidden className="h-1 w-1 rounded-full bg-accent" />
+              Begin Your Journey
+            </span>
+            <span aria-hidden className="h-px w-8 bg-gradient-to-l from-transparent to-accent/70" />
+          </span>
+          <BeadDivider delay={0.1} />
+        </FadeIn>
+
+        {/* Two-path split */}
+        <div className="relative mt-16 grid gap-16 lg:mt-20 lg:grid-cols-2 lg:gap-0">
+          {/* Center divider — desktop only, thin gold line + glow point */}
           <div
             aria-hidden
-            className="pointer-events-none order-2 mx-auto h-24 w-24 opacity-[0.14] sm:h-32 sm:w-32 lg:order-1 lg:h-44 lg:w-44 lg:opacity-30"
+            className="pointer-events-none absolute inset-y-2 left-1/2 hidden w-px -translate-x-1/2 bg-gradient-to-b from-transparent via-border-strong to-transparent lg:block"
           >
-            <NumerologyMotif className="animate-spin-reverse-slow h-full w-full text-[#dba956]" />
+            <span className="absolute left-1/2 top-1/2 h-1.5 w-1.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-accent shadow-[0_0_14px_3px_rgba(156,117,48,0.35)]" />
           </div>
 
-          {/* Center — the CTA itself */}
-          <FadeInStagger
-            className="order-1 flex flex-col items-center gap-7 text-center lg:order-2"
-            staggerChildren={0.12}
+          {/* ---------------- LEFT — Vedic Wisdom ---------------- */}
+          <FadeIn
+            y={20}
+            className="group/vedic relative flex flex-col items-center gap-5 text-center lg:items-start lg:pr-16 lg:text-left"
           >
-            <FadeInStaggerItem className="flex flex-col items-center gap-7">
-              <span className="inline-flex w-fit items-center gap-3">
-                <span aria-hidden className="h-px w-8 bg-gradient-to-r from-transparent to-[#c9963f]" />
-                <span className="inline-flex items-center gap-2 font-sans text-xs font-semibold uppercase tracking-[0.32em] text-[#dba956]">
-                  <span aria-hidden className="h-1 w-1 rounded-full bg-[#dba956]" />
-                  Begin Your Journey
-                </span>
-                <span aria-hidden className="h-px w-8 bg-gradient-to-l from-transparent to-[#c9963f]" />
-              </span>
-            </FadeInStaggerItem>
+            <div
+              aria-hidden
+              className="animate-spin-slower pointer-events-none absolute -left-24 -top-16 hidden h-72 w-72 text-primary opacity-[0.12] transition-opacity duration-700 group-hover/vedic:opacity-25 lg:block"
+            >
+              <GeometryMotif className="h-full w-full" />
+            </div>
 
-            <FadeInStaggerItem>
-              <h2 className="max-w-xl font-heading text-[34px] leading-[1.22] tracking-wide text-[#f6f0e4] sm:text-[46px]">
-                Ready for a little more clarity?
-              </h2>
-            </FadeInStaggerItem>
-
-            <FadeInStaggerItem>
-              <p className="max-w-md font-sans text-[17px] leading-relaxed text-[#f6f0e4]/65">
-                Book a session and take the first step toward guidance rooted in timeless Vedic
-                wisdom.
-              </p>
-            </FadeInStaggerItem>
-
-            <FadeInStaggerItem className="relative mt-2 flex flex-wrap justify-center gap-4">
-              <div
+            <span className="relative inline-flex items-center gap-2.5 font-sans text-xs font-semibold uppercase tracking-[0.28em] text-primary-light">
+              <span aria-hidden className="h-1 w-1 rounded-full bg-primary-light" />
+              Vedic Wisdom
+              <span
                 aria-hidden
-                className="pointer-events-none absolute inset-0 -z-10 scale-150 bg-[radial-gradient(ellipse_60%_70%_at_50%_50%,rgba(37,171,142,0.16),transparent_70%)]"
+                className="h-px w-5 bg-primary-light/60 opacity-0 transition-opacity duration-500 group-hover/vedic:opacity-100"
               />
-              <Link href={PUBLIC_ROUTES.contact} className={buttonVariants({ size: "lg" })}>
-                Contact Us
-              </Link>
-              <Link
-                href={PUBLIC_ROUTES.vedicWisdom}
-                className={buttonVariants({
-                  size: "lg",
-                  variant: "outline",
-                  className:
-                    "border-[#dba956]/45 text-[#f6f0e4] hover:border-[#dba956] hover:bg-[#dba956]/10 hover:text-[#dba956]",
-                })}
-              >
-                Vedic Wisdom
-              </Link>
-            </FadeInStaggerItem>
-          </FadeInStagger>
+            </span>
 
-          {/* Right — abstract sacred-geometry diagram */}
-          <div
-            aria-hidden
-            className="pointer-events-none order-3 mx-auto h-24 w-24 opacity-[0.14] sm:h-32 sm:w-32 lg:h-44 lg:w-44 lg:opacity-30"
+            <h3 className="relative max-w-sm font-heading text-[30px] leading-[1.2] text-foreground sm:text-[36px]">
+              Ancient knowledge.
+              <br />A modern perspective.
+            </h3>
+
+            <p className="relative max-w-sm font-sans text-[16px] leading-relaxed text-muted-foreground">
+              Explore the timeless principles behind Vedic wisdom, energy, space and alignment.
+            </p>
+
+            <Link
+              href={PUBLIC_ROUTES.vedicWisdom}
+              className={cn("group/cta relative mt-1", buttonVariants({ variant: "secondary", size: "lg" }))}
+            >
+              Explore Vedic Wisdom
+              <span aria-hidden className="inline-block transition-transform duration-300 group-hover/cta:translate-x-1">
+                →
+              </span>
+            </Link>
+          </FadeIn>
+
+          {/* Mobile-only separator between the two stacked paths */}
+          <div aria-hidden className="section-divider lg:hidden" />
+
+          {/* ---------------- RIGHT — Contact Us ---------------- */}
+          <FadeIn
+            delay={0.1}
+            y={20}
+            className="group/contact relative flex flex-col items-center gap-5 text-center lg:items-start lg:pl-16 lg:text-left"
           >
-            <RadiantGeometryMotif className="animate-spin-slower h-full w-full text-primary-light" />
-          </div>
+            <div
+              aria-hidden
+              className="animate-glow-pulse pointer-events-none absolute -right-24 -top-16 hidden h-72 w-72 text-accent opacity-[0.14] transition-opacity duration-700 group-hover/contact:opacity-28 lg:block"
+            >
+              <LightBurstMotif className="h-full w-full" />
+            </div>
+
+            <span className="relative inline-flex items-center gap-2.5 font-sans text-xs font-semibold uppercase tracking-[0.28em] text-accent">
+              <span aria-hidden className="h-1 w-1 rounded-full bg-accent" />
+              Personal Guidance
+              <span
+                aria-hidden
+                className="h-px w-5 bg-accent/60 opacity-0 transition-opacity duration-500 group-hover/contact:opacity-100"
+              />
+            </span>
+
+            <h3 className="relative max-w-sm font-heading text-[30px] leading-[1.2] text-foreground sm:text-[36px]">
+              Ready for a little more clarity?
+            </h3>
+
+            <p className="relative max-w-sm font-sans text-[16px] leading-relaxed text-muted-foreground">
+              Book a session and take the first step toward guidance rooted in timeless Vedic
+              wisdom.
+            </p>
+
+            <Link
+              href={PUBLIC_ROUTES.contact}
+              className={cn("group/cta relative mt-1", buttonVariants({ variant: "primary", size: "lg" }))}
+            >
+              Contact Us
+              <span aria-hidden className="inline-block transition-transform duration-300 group-hover/cta:translate-x-1">
+                →
+              </span>
+            </Link>
+          </FadeIn>
         </div>
       </Container>
     </section>
