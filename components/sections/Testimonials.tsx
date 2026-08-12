@@ -1,7 +1,6 @@
 "use client";
 
 import React from "react";
-import { motion } from "framer-motion";
 
 type TestimonialItem = {
   text: string;
@@ -50,7 +49,7 @@ const testimonials: TestimonialItem[] = [
 ];
 
 const Card = ({ t }: { t: TestimonialItem }) => (
-  <div className="w-[250px] rounded-[18px] border border-border/80 bg-white/60 p-4 text-foreground shadow-[0_8px_24px_rgba(17,32,29,0.03)] backdrop-blur-[2px] sm:w-[280px]">
+  <div className="w-[250px] rounded-[18px] border border-border/80 bg-white/85 p-4 text-foreground shadow-[0_8px_24px_rgba(17,32,29,0.03)] sm:w-[280px]">
     <p className="font-sans text-[15px] leading-relaxed text-muted-foreground">“{t.text}”</p>
     <div className="mt-4 flex items-center justify-between border-t border-border pt-3">
       <div className="flex items-center gap-3">
@@ -65,7 +64,7 @@ const Card = ({ t }: { t: TestimonialItem }) => (
 );
 
 const Testimonial = () => {
-  const repeatedTestimonials = [...testimonials, ...testimonials, ...testimonials];
+  const repeatedTestimonials = [...testimonials, ...testimonials];
 
   return (
     <section className="relative w-full overflow-hidden bg-background-alt px-6 py-20 md:px-12 font-sans">
@@ -91,25 +90,17 @@ const Testimonial = () => {
           <div className="absolute left-0 top-0 z-20 h-12 w-full bg-gradient-to-b from-background-alt to-transparent"></div>
           <div className="absolute bottom-0 left-0 z-20 h-12 w-full bg-gradient-to-t from-background-alt to-transparent"></div>
 
-          <motion.div
-            className="flex flex-col gap-6"
-            animate={{ y: ["0%", "-50%"] }}
-            transition={{ repeat: Infinity, duration: 28, ease: "linear" }}
-          >
+          <div className="flex flex-col gap-6 animate-marquee-up">
             {repeatedTestimonials.map((t, idx) => (
               <Card key={`left-${idx}`} t={t} />
             ))}
-          </motion.div>
+          </div>
 
-          <motion.div
-            className="flex flex-col gap-6"
-            animate={{ y: ["-50%", "0%"] }}
-            transition={{ repeat: Infinity, duration: 28, ease: "linear" }}
-          >
+          <div className="flex flex-col gap-6 animate-marquee-down">
             {repeatedTestimonials.map((t, idx) => (
               <Card key={`right-${idx}`} t={t} />
             ))}
-          </motion.div>
+          </div>
         </div>
       </div>
     </section>

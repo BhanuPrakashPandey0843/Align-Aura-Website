@@ -343,6 +343,34 @@ h6 {
   animation: breathe 16s ease-in-out infinite;
 }
 
+/* Pure-CSS infinite marquee used by the Testimonials wall — deliberately
+   not driven by Motion/JS so it can't be starved by another animation
+   library's own RAF loop (e.g. Lenis smooth-scroll running as root).
+   Each column's content is duplicated exactly once in the markup, so a
+   clean -50% translate is a perfect, seamless loop point. */
+@keyframes marquee-up {
+  from {
+    transform: translateY(0%);
+  }
+  to {
+    transform: translateY(-50%);
+  }
+}
+@keyframes marquee-down {
+  from {
+    transform: translateY(-50%);
+  }
+  to {
+    transform: translateY(0%);
+  }
+}
+.animate-marquee-up {
+  animation: marquee-up 28s linear infinite;
+}
+.animate-marquee-down {
+  animation: marquee-down 28s linear infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-twinkle,
   .animate-float-slow,
@@ -356,7 +384,9 @@ h6 {
   .animate-moon-glow,
   .animate-cover-drift,
   .animate-cover-drift-slow,
-  .animate-breathe {
+  .animate-breathe,
+  .animate-marquee-up,
+  .animate-marquee-down {
     animation: none !important;
   }
 }
