@@ -11,6 +11,8 @@ export const PUBLIC_ROUTES = {
   vastuConsultation: "/vastu-consultation",
   numerologyReadings: "/numerology-readings",
   numeroVastuReading: "/numero-vastu-reading",
+  privacyPolicy: "/privacy-policy",
+  termsOfService: "/terms-of-service",
 } as const;
 
 export const AUTH_ROUTES = {

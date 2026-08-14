@@ -35,8 +35,8 @@ const RESOURCE_LINKS = [
 ];
 
 const LEGAL_LINKS = [
-  { label: "Privacy Policy", href: "#" },
-  { label: "Terms of Service", href: "#" },
+  { label: "Privacy Policy", href: PUBLIC_ROUTES.privacyPolicy },
+  { label: "Terms of Service", href: PUBLIC_ROUTES.termsOfService },
 ];
 
 const SHEEN_GRADIENT =
@@ -227,13 +227,13 @@ export function Footer() {
 
           <nav aria-label="Legal" className="flex items-center gap-6">
             {LEGAL_LINKS.map((link) => (
-              <a
+              <Link
                 key={link.label}
                 href={link.href}
                 className="font-sans text-[13px] font-light tracking-wide text-white/40 transition-all duration-300 hover:text-white/70 hover:tracking-[0.05em]"
               >
                 {link.label}
-              </a>
+              </Link>
             ))}
           </nav>
 

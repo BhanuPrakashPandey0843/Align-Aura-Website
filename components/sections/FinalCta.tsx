@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Container } from "@/components/common/Container";
 import { StarField } from "@/components/common/StarField";
+import { RudrakshaMotif } from "@/components/common/RudrakshaMotif";
 import { BeadDivider } from "@/components/blog/BeadDivider";
 import { FadeIn } from "@/components/animations/FadeIn";
 import { buttonVariants } from "@/components/ui/Button";
@@ -78,36 +79,8 @@ function LightBurstMotif({ className }: { className?: string }) {
   );
 }
 
-// Rudraksha-inspired soft-focus glyph — a large seed silhouette with
-// faint meridian "mukhi" grooves, rendered as thin line art. Used here
-// as a barely-there atmospheric presence behind the divider, shared by
-// both halves rather than claimed by either one.
-function RudrakshaGlow({ className }: { className?: string }) {
-  const grooveCount = 9;
-  return (
-    <svg aria-hidden viewBox="0 0 400 400" className={cn("text-accent", className)} fill="none">
-      <circle cx="200" cy="200" r="182" stroke="currentColor" strokeWidth="1" opacity="0.5" />
-      <ellipse cx="200" cy="200" rx="182" ry="58" stroke="currentColor" strokeWidth="0.75" opacity="0.35" />
-      {Array.from({ length: grooveCount }).map((_, i) => {
-        const t = i / (grooveCount - 1);
-        const angleDeg = -78 + t * 156;
-        const bulge = 176 * Math.cos((angleDeg * Math.PI) / 180);
-        const cx = 200 + bulge;
-        const centerCloseness = 1 - Math.abs(t - 0.5) * 2;
-        return (
-          <path
-            key={i}
-            d={`M200 20 Q ${cx.toFixed(1)} 200 200 380`}
-            stroke="currentColor"
-            strokeWidth="1"
-            opacity={0.3 + centerCloseness * 0.3}
-          />
-        );
-      })}
-      <circle cx="200" cy="200" r="9" fill="currentColor" opacity="0.6" />
-    </svg>
-  );
-}
+// Rudraksha-inspired soft-focus glyph now lives in
+// components/common/RudrakshaMotif.tsx so the legal pages can share it.
 
 export function FinalCta() {
   return (
@@ -141,7 +114,7 @@ export function FinalCta() {
         aria-hidden
         className="animate-breathe pointer-events-none absolute left-1/2 top-[58%] hidden h-[420px] w-[420px] -translate-x-1/2 -translate-y-1/2 opacity-[0.07] blur-[8px] lg:block xl:h-[520px] xl:w-[520px]"
       >
-        <RudrakshaGlow className="h-full w-full" />
+        <RudrakshaMotif className="h-full w-full" />
       </div>
 
       <Container className="relative">
