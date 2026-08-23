@@ -83,7 +83,7 @@ export function ServiceCard({ service, index = 0 }: { service: PremiumService; i
               <div className="flex items-baseline gap-1.5">
                 <span className="text-gradient-gold font-heading text-[38px] leading-none">{service.price}</span>
                 <span className="font-sans text-[11px] font-semibold uppercase tracking-[0.2em] text-[#f6f0e4]/45">
-                  {service.currency}
+                  {service.currency} &middot; {service.duration}
                 </span>
               </div>
             </div>

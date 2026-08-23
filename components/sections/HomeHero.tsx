@@ -76,7 +76,7 @@ export function HomeHero({ slides, interval = AUTOPLAY_MS_DEFAULT }: HomeHeroPro
       onMouseLeave={() => setIsHovering(false)}
       className="relative overflow-hidden bg-white pb-14 pt-14 sm:pb-20 sm:pt-20 lg:pb-24 lg:pt-24"
       aria-roledescription={slides.length > 1 ? "carousel" : undefined}
-      aria-label="Continuum Medical Center highlights"
+      aria-label="Align Aura highlights"
     >
       {/* Soft medical gradient background */}
       <div

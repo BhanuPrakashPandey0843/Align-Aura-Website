@@ -6,7 +6,7 @@ import { Menu, X } from "lucide-react";
 import { motion } from "motion/react";
 import { cn } from "@/lib/utils";
 import { PUBLIC_NAV_LINKS } from "@/constants/nav-links";
-import { AUTH_ROUTES, PUBLIC_ROUTES } from "@/constants/routes";
+import { PUBLIC_ROUTES } from "@/constants/routes";
 import { useDisclosure } from "@/hooks/useDisclosure";
 import { Drawer } from "@/components/ui/Drawer";
 import { buttonVariants } from "@/components/ui/Button";
@@ -74,13 +74,6 @@ export function MobileNav() {
             className={buttonVariants({ variant: "primary", className: "w-full" })}
           >
             Book a Reading
-          </Link>
-          <Link
-            href={AUTH_ROUTES.login}
-            onClick={close}
-            className={buttonVariants({ variant: "secondary", className: "w-full" })}
-          >
-            Log In
           </Link>
         </div>
       </Drawer>

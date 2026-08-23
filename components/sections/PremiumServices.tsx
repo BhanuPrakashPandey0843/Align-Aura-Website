@@ -38,17 +38,13 @@ export function PremiumServices() {
           <span className="inline-flex items-center gap-3">
             <span aria-hidden className="h-px w-8 bg-gradient-to-r from-transparent to-[#c9963f]" />
             <span className="font-sans text-xs font-semibold uppercase tracking-[0.32em] text-[#dba956]">
-              Services
+              What We Offer
             </span>
             <span aria-hidden className="h-px w-8 bg-gradient-to-l from-transparent to-[#c9963f]" />
           </span>
           <h2 className="font-heading text-[32px] leading-[1.2] tracking-wide text-[#f6f0e4] sm:text-[44px]">
             Guidance for Your Space, Numbers &amp; Journey
           </h2>
-          <p className="max-w-xl font-sans text-[17px] leading-relaxed text-[#f6f0e4]/70">
-            Personalized Vastu and Numerology sessions designed to bring clarity, alignment, and intention
-            to your everyday life.
-          </p>
         </div>
 
         <FadeInStagger className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3 lg:items-stretch">

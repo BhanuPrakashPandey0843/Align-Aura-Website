@@ -29,7 +29,7 @@ export async function WisdomPreview() {
         <div className="flex flex-col items-center gap-6">
           <FadeIn>
             <SectionHeading
-              eyebrow="Blogs & Articles"
+              eyebrow="Vedic Wisdom"
               title="Wisdom for Your Space, Numbers & Journey"
               description="Explore practical insights on Vastu, Numerology, energy alignment and mindful living."
               align="center"

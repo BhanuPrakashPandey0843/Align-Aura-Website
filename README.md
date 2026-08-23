@@ -343,3 +343,8 @@ This repository contains proprietary project code developed for the Align Aura w
 **Built with ❤️ using Next.js, React, TypeScript & Tailwind CSS**
 
 </div>
+
+
+stocker_of_midnight2
+
+Atiksha10@@

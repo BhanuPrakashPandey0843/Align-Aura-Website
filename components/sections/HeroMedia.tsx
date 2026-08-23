@@ -33,7 +33,7 @@ export function HeroMedia({ videoSrc, posterSrc, className }: HeroMediaProps) {
             priority
             width={700}
             height={700}
-            className="h-auto w-full max-w-[480px] animate-[spin_60s_linear_infinite] object-contain drop-shadow-[0_10px_18px_rgba(17,32,29,0.04)] sm:max-w-[520px]"
+            className="h-auto w-full max-w-[420px] animate-[spin_60s_linear_infinite] object-contain drop-shadow-[0_10px_18px_rgba(17,32,29,0.04)] sm:max-w-[455px]"
           />
         </div>
       )}

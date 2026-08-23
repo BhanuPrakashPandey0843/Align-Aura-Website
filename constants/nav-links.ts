@@ -1,11 +1,12 @@
 import type { NavLink } from "@/types/nav";
 import { PUBLIC_ROUTES } from "@/constants/routes";
 
+// Client-approved primary navigation: Home, About Us, What We Offer,
+// Vedic Wisdom (represents the blog/journal content), Contact Us.
 export const PUBLIC_NAV_LINKS: NavLink[] = [
   { label: "Home", href: PUBLIC_ROUTES.home },
-  { label: "Who We Are", href: PUBLIC_ROUTES.whoWeAre },
+  { label: "About Us", href: PUBLIC_ROUTES.whoWeAre },
   { label: "What We Offer", href: PUBLIC_ROUTES.whatWeOffer },
-  { label: "Blogs & Articles", href: PUBLIC_ROUTES.blog },
   { label: "Vedic Wisdom", href: PUBLIC_ROUTES.vedicWisdom },
   { label: "Contact Us", href: PUBLIC_ROUTES.contact },
 ];

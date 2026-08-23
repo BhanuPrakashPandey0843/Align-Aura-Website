@@ -2,14 +2,16 @@
 
 import * as React from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { Logo } from "@/components/common/Logo";
 import { Container } from "@/components/common/Container";
 import { DesktopNav } from "@/components/navigation/DesktopNav";
 import { MobileNav } from "@/components/navigation/MobileNav";
 import { TopBar } from "@/components/navigation/TopBar";
-import { AUTH_ROUTES, PUBLIC_ROUTES } from "@/constants/routes";
-import { buttonVariants } from "@/components/ui/Button";
+import { PUBLIC_ROUTES } from "@/constants/routes";
+import { SITE_NAME } from "@/constants/nav-links";
 import { cn } from "@/lib/utils";
+import markImage from "@/assets/align-removebg-preview.png";
 
 export function Navbar() {
   const [scrolled, setScrolled] = React.useState(false);
@@ -44,19 +46,17 @@ export function Navbar() {
               <DesktopNav />
             </div>
 
-            {/* Actions - Right */}
+            {/* Actions - Right (Login removed per client request; the
+                Align Aura mark now occupies that space on desktop) */}
             <div className="flex items-center justify-end gap-2 lg:gap-4">
               <Link
-                href={AUTH_ROUTES.login}
-                className="group relative hidden font-sans text-[14px] font-medium text-foreground/70 transition-all duration-300 hover:text-primary-light lg:inline-block"
+                href={PUBLIC_ROUTES.home}
+                aria-label={SITE_NAME}
+                className="hidden opacity-90 transition-opacity duration-300 hover:opacity-100 lg:inline-flex"
               >
-                <span>Log In</span>
-                <span 
-                  aria-hidden 
-                  className="absolute -bottom-0.5 left-0 h-[2px] w-0 bg-primary-light transition-all duration-300 group-hover:w-full"
-                />
+                <Image src={markImage} alt="" aria-hidden className="h-10 w-10 object-contain" />
               </Link>
-              
+
               <div className="lg:hidden">
                 <MobileNav />
               </div>
