@@ -30,7 +30,7 @@ export function Navbar() {
         )}
       >
         <Container>
-          <div className="grid h-20 grid-cols-2 items-center gap-4 sm:h-[88px] lg:grid-cols-3 lg:gap-6">
+          <div className="grid min-h-20 grid-cols-2 items-center gap-4 py-2 sm:min-h-[88px] lg:grid-cols-3 lg:gap-6">
             {/* Logo - Left */}
             <div className="flex items-center justify-start">
               <Logo size="nav" />
