@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Mail, Phone, MapPin, Clock3, ShieldCheck, Sparkles, CalendarCheck } from "lucide-react";
+import { Mail, MapPin, Clock3, ShieldCheck, Sparkles, CalendarCheck } from "lucide-react";
 import { FaInstagram, FaFacebook, FaPinterest } from "react-icons/fa";
 import { Container } from "@/components/common/Container";
 import { Logo } from "@/components/common/Logo";
@@ -13,11 +13,10 @@ import { SITE_NAME } from "@/constants/nav-links";
 import { cn } from "@/lib/utils";
 
 const CONTACT_EMAIL = "alignaurareadings@gmail.com";
-const CONTACT_PHONE = "+1 (000) 000-0000";
 const CONTACT_LOCATION = "Location details coming soon";
 
 const SOCIAL_LINKS = [
-  { icon: FaInstagram, label: "Instagram", href: "#" },
+  { icon: FaInstagram, label: "Instagram", href: "https://www.instagram.com/alignaura.co/" },
   { icon: FaFacebook, label: "Facebook", href: "#" },
   { icon: FaPinterest, label: "Pinterest", href: "#" },
 ];
@@ -26,12 +25,8 @@ const COMPANY_LINKS = [
   { label: "Home", href: PUBLIC_ROUTES.home },
   { label: "Who We Are", href: PUBLIC_ROUTES.whoWeAre },
   { label: "What We Offer", href: PUBLIC_ROUTES.whatWeOffer },
-  { label: "Contact Us", href: PUBLIC_ROUTES.contact },
-];
-
-const RESOURCE_LINKS = [
-  { label: "Blogs & Articles", href: PUBLIC_ROUTES.blog },
   { label: "Vedic Wisdom", href: PUBLIC_ROUTES.vedicWisdom },
+  { label: "Contact Us", href: PUBLIC_ROUTES.contact },
 ];
 
 const LEGAL_LINKS = [
@@ -87,7 +82,7 @@ export function Footer() {
         </div>
 
         {/* Main columns */}
-        <div className="grid grid-cols-1 gap-12 gap-y-16 sm:grid-cols-2 lg:grid-cols-[1.4fr_0.8fr_0.8fr_1fr]">
+        <div className="grid grid-cols-1 gap-12 gap-y-16 sm:grid-cols-2 lg:grid-cols-[1.4fr_0.9fr_1.1fr]">
           {/* Brand */}
           <FadeIn className="flex max-w-sm flex-col gap-5 sm:col-span-2 lg:col-span-1">
             <Logo size="md" />
@@ -139,40 +134,13 @@ export function Footer() {
             </nav>
           </FadeIn>
 
-          {/* Resources */}
-          <FadeIn delay={0.1}>
-            <nav aria-label="Footer — Resources" className="flex flex-col gap-5">
-              <h3 className="font-heading text-[15px] font-medium uppercase tracking-[0.15em] text-white/40">
-                Resources
-              </h3>
-              <ul className="flex flex-col gap-2.5">
-                {RESOURCE_LINKS.map((link) => (
-                  <li key={link.href}>
-                    <Link
-                      href={link.href}
-                      className="group inline-flex items-center gap-2.5 font-sans text-[15px] font-light text-white/70 transition-all duration-300 hover:text-white"
-                    >
-                      <span
-                        aria-hidden
-                        className="h-[3px] w-[3px] shrink-0 rounded-full bg-primary/0 transition-all duration-300 group-hover:bg-primary group-hover:opacity-100"
-                      />
-                      <span className="transition-transform duration-300 group-hover:translate-x-1">
-                        {link.label}
-                      </span>
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </nav>
-          </FadeIn>
-
           {/* Get in touch */}
           <FadeIn delay={0.15} className="sm:col-span-2 lg:col-span-1">
             <div className="flex flex-col gap-5">
               <h3 className="font-heading text-[15px] font-medium uppercase tracking-[0.15em] text-white/40">
                 Get in Touch
               </h3>
-              <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-x-6 lg:flex lg:flex-col">
+              <ul className="flex flex-col gap-3.5">
                 <li>
                   <a
                     href={`mailto:${CONTACT_EMAIL}`}
@@ -182,17 +150,6 @@ export function Footer() {
                       <Mail className="h-3.5 w-3.5 transition-transform duration-300 group-hover:scale-110" aria-hidden />
                     </span>
                     <span className="break-all pt-1 text-[13px] leading-relaxed">{CONTACT_EMAIL}</span>
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href={`tel:${CONTACT_PHONE.replace(/[^+\d]/g, "")}`}
-                    className="group flex items-start gap-3.5 font-sans text-[14px] text-white/70 transition-all duration-300 hover:text-white"
-                  >
-                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white/5 text-primary/70 transition-all duration-300 group-hover:bg-primary/20 group-hover:text-primary group-hover:shadow-[0_0_20px_rgba(37,171,142,0.1)]">
-                      <Phone className="h-3.5 w-3.5 transition-transform duration-300 group-hover:scale-110" aria-hidden />
-                    </span>
-                    <span className="pt-1 text-[13px] leading-relaxed">{CONTACT_PHONE}</span>
                   </a>
                 </li>
                 <li className="flex items-start gap-3.5 font-sans text-[14px] text-white/70">

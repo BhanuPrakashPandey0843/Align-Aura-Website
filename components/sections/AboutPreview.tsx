@@ -1,9 +1,6 @@
-import Link from "next/link";
 import Image from "next/image";
 import { PlaceholderSection } from "@/components/sections/PlaceholderSection";
 import { FadeIn } from "@/components/animations/FadeIn";
-import { buttonVariants } from "@/components/ui/Button";
-import { PUBLIC_ROUTES } from "@/constants/routes";
 import aboutImage from "@/assets/aboutimg.jpg";
 
 // Client-approved copy — do not rewrite without client sign-off.
@@ -41,12 +38,6 @@ export function AboutPreview() {
               everyday life and offer clear, actionable adjustments that strengthen the future
               you&rsquo;re working toward, backed by professional certifications and training.
             </p>
-            <Link
-              href={PUBLIC_ROUTES.whoWeAre}
-              className={buttonVariants({ variant: "secondary", size: "md", className: "mt-2 w-fit" })}
-            >
-              Learn our story
-            </Link>
           </div>
         </div>
       </FadeIn>

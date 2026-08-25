@@ -1,15 +1,12 @@
-import Link from "next/link";
-import { Mail, Phone, Sparkles } from "lucide-react";
+import { Mail } from "lucide-react";
 import { FaInstagram, FaFacebook, FaPinterest } from "react-icons/fa";
-import { PUBLIC_ROUTES } from "@/constants/routes";
 
 const CONTACT_EMAIL = "alignaurareadings@gmail.com";
-const CONTACT_PHONE = "+1 (000) 000-0000";
 
 // Kept identical to the footer's social set so the brand presents one
 // consistent set of destinations site-wide.
 const SOCIAL_LINKS = [
-  { icon: FaInstagram, label: "Instagram", href: "#" },
+  { icon: FaInstagram, label: "Instagram", href: "https://www.instagram.com/alignaura.co/" },
   { icon: FaFacebook, label: "Facebook", href: "#" },
   { icon: FaPinterest, label: "Pinterest", href: "#" },
 ];
@@ -29,33 +26,17 @@ export function TopBar() {
           "linear-gradient(90deg, var(--primary) 0%, var(--primary-light) 22%, rgba(255,255,255,0.34) 50%, var(--primary-light) 78%, var(--primary) 100%)",
       }}
     >
-      <div className="mx-auto flex h-9 w-full max-w-7xl items-center justify-between gap-4 px-6 lg:px-10">
+      <div className="mx-auto flex h-11 w-full max-w-7xl items-center justify-between gap-4 px-6 lg:px-10">
         <div className="flex items-center gap-5">
           <a
-            href={`tel:${CONTACT_PHONE.replace(/[^+\d]/g, "")}`}
-            className="hidden items-center gap-1.5 font-sans text-[12px] tracking-wide text-background/75 transition-colors hover:text-accent-hover lg:flex"
-          >
-            <Phone className="h-3 w-3" aria-hidden />
-            {CONTACT_PHONE}
-          </a>
-          <a
             href={`mailto:${CONTACT_EMAIL}`}
-            className="flex items-center gap-1.5 font-sans text-[12px] tracking-wide text-background/75 transition-colors hover:text-accent-hover"
+            className="flex items-center gap-1.5 font-sans text-[13px] tracking-wide text-background/75 transition-colors hover:text-accent-hover"
           >
-            <Mail className="h-3 w-3" aria-hidden />
+            <Mail className="h-3.5 w-3.5" aria-hidden />
             <span className="hidden md:inline">{CONTACT_EMAIL}</span>
             <span className="md:hidden">Email us</span>
           </a>
         </div>
-
-        <Link
-          href={PUBLIC_ROUTES.contact}
-          className="hidden items-center gap-2 font-sans text-[11px] font-semibold uppercase tracking-[0.22em] text-accent-hover transition-opacity hover:opacity-80 md:flex"
-        >
-          <Sparkles className="h-3 w-3" aria-hidden />
-          Free 15-Minute Discovery Call — Book This Week
-          <Sparkles className="h-3 w-3" aria-hidden />
-        </Link>
 
         <div className="flex items-center gap-3.5">
           {SOCIAL_LINKS.map(({ icon: Icon, label, href }) => (

@@ -13,7 +13,7 @@ import { PREMIUM_SERVICES } from "@/data/services";
 // in the codebase.
 export function PremiumServices() {
   return (
-    <section className="relative overflow-hidden bg-[linear-gradient(180deg,#0a1d19_0%,#0d2822_45%,#091815_100%)] py-24 sm:py-32">
+    <section className="relative overflow-hidden bg-[linear-gradient(180deg,#123b34_0%,#17493f_45%,#0f2f29_100%)] py-24 sm:py-32">
       {/* atmosphere */}
       <div
         aria-hidden

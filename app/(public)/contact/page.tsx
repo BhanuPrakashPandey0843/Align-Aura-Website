@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Mail, MapPin, Phone, Clock3, CheckCircle2 } from "lucide-react";
+import { Mail, MapPin, Clock3, CheckCircle2 } from "lucide-react";
 import { Hero } from "@/components/sections/Hero";
 import { Container } from "@/components/common/Container";
 import { Card, CardContent } from "@/components/ui/Card";
@@ -14,7 +14,6 @@ export const metadata: Metadata = {
 
 const CONTACT_DETAILS = [
   { icon: Mail, label: "Email", value: "hello@alignaura.com", href: "mailto:hello@alignaura.com" },
-  { icon: Phone, label: "Phone", value: "+1 (000) 000-0000", href: "tel:+10000000000" },
   { icon: MapPin, label: "Location", value: "Location details coming soon" },
 ];
 

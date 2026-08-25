@@ -1,17 +1,12 @@
 "use client";
 
 import * as React from "react";
-import Link from "next/link";
-import Image from "next/image";
 import { Logo } from "@/components/common/Logo";
 import { Container } from "@/components/common/Container";
 import { DesktopNav } from "@/components/navigation/DesktopNav";
 import { MobileNav } from "@/components/navigation/MobileNav";
 import { TopBar } from "@/components/navigation/TopBar";
-import { PUBLIC_ROUTES } from "@/constants/routes";
-import { SITE_NAME } from "@/constants/nav-links";
 import { cn } from "@/lib/utils";
-import markImage from "@/assets/align-removebg-preview.png";
 
 export function Navbar() {
   const [scrolled, setScrolled] = React.useState(false);
@@ -35,7 +30,7 @@ export function Navbar() {
         )}
       >
         <Container>
-          <div className="grid h-20 items-center gap-4 sm:h-[88px] lg:grid-cols-3 lg:gap-6">
+          <div className="grid h-20 grid-cols-2 items-center gap-4 sm:h-[88px] lg:grid-cols-3 lg:gap-6">
             {/* Logo - Left */}
             <div className="flex items-center justify-start">
               <Logo size="nav" />
@@ -46,17 +41,8 @@ export function Navbar() {
               <DesktopNav />
             </div>
 
-            {/* Actions - Right (Login removed per client request; the
-                Align Aura mark now occupies that space on desktop) */}
+            {/* Actions - Right */}
             <div className="flex items-center justify-end gap-2 lg:gap-4">
-              <Link
-                href={PUBLIC_ROUTES.home}
-                aria-label={SITE_NAME}
-                className="hidden opacity-90 transition-opacity duration-300 hover:opacity-100 lg:inline-flex"
-              >
-                <Image src={markImage} alt="" aria-hidden className="h-10 w-10 object-contain" />
-              </Link>
-
               <div className="lg:hidden">
                 <MobileNav />
               </div>
