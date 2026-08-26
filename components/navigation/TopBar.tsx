@@ -1,5 +1,6 @@
 import { Mail } from "lucide-react";
-import { FaInstagram, FaFacebook, FaPinterest } from "react-icons/fa";
+import { FaInstagram, FaFacebook } from "react-icons/fa";
+import { SiGmail } from "react-icons/si";
 
 const CONTACT_EMAIL = "alignaurareadings@gmail.com";
 
@@ -8,7 +9,7 @@ const CONTACT_EMAIL = "alignaurareadings@gmail.com";
 const SOCIAL_LINKS = [
   { icon: FaInstagram, label: "Instagram", href: "https://www.instagram.com/alignaura.co/" },
   { icon: FaFacebook, label: "Facebook", href: "#" },
-  { icon: FaPinterest, label: "Pinterest", href: "#" },
+  { icon: SiGmail, label: "Gmail", href: `mailto:${CONTACT_EMAIL}` },
 ];
 
 // Thin, intentional line above the main navbar — a quiet premium detail

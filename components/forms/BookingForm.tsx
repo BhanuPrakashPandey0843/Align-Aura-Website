@@ -1,8 +1,9 @@
 "use client";
 
 import * as React from "react";
-import { CheckCircle2 } from "lucide-react";
-import { cn } from "@/lib/utils";
+import { useSearchParams } from "next/navigation";
+import { toast } from "sonner";
+import { AlertCircle } from "lucide-react";
 import { Input } from "@/components/ui/Input";
 import { Textarea } from "@/components/ui/Textarea";
 import { StardustSubmitButton } from "@/components/ui/StardustButton";
@@ -20,8 +21,6 @@ interface BookingFormValues {
   name: string;
   email: string;
   phone: string;
-  preferredDate: string;
-  preferredTime: string;
   message: string;
 }
 
@@ -29,15 +28,28 @@ const INITIAL_VALUES: BookingFormValues = {
   name: "",
   email: "",
   phone: "",
-  preferredDate: "",
-  preferredTime: "",
   message: "",
 };
 
+// Real flow: submitting this form creates a Stripe Checkout Session
+// (via /api/checkout) for the selected service and redirects the browser
+// to Stripe's hosted payment page. On success, Stripe redirects back to
+// /booking/confirmed, which verifies the payment server-side and shows
+// the Calendly scheduler. Date/time are picked there, in Calendly — not
+// in this form — so there's exactly one scheduling step, after payment.
 export function BookingForm({ service }: { service: PremiumService }) {
+  const searchParams = useSearchParams();
   const [values, setValues] = React.useState<BookingFormValues>(INITIAL_VALUES);
   const [isSubmitting, setIsSubmitting] = React.useState(false);
-  const [isSubmitted, setIsSubmitted] = React.useState(false);
+  const [errorMessage, setErrorMessage] = React.useState<string | null>(null);
+
+  React.useEffect(() => {
+    if (searchParams.get("checkout") === "cancelled") {
+      toast.info("Payment cancelled", {
+        description: "Your card was not charged. Feel free to try again whenever you're ready.",
+      });
+    }
+  }, [searchParams]);
 
   const update =
     (field: keyof BookingFormValues) =>
@@ -46,29 +58,39 @@ export function BookingForm({ service }: { service: PremiumService }) {
 
   const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
+    setErrorMessage(null);
     setIsSubmitting(true);
-    // Placeholder submit — wire this up to a route handler / Firestore
-    // booking write once the backend is ready (see
-    // services/bookingService.ts for the pattern this should follow).
-    await new Promise((resolve) => setTimeout(resolve, 500));
-    setIsSubmitting(false);
-    setIsSubmitted(true);
-  };
 
-  if (isSubmitted) {
-    return (
-      <div className="flex flex-col items-start gap-3 py-2">
-        <span className="flex h-12 w-12 items-center justify-center rounded-full border border-[rgba(219,169,86,0.4)] bg-white/5">
-          <CheckCircle2 className="h-5 w-5 text-[#dba956]" aria-hidden />
-        </span>
-        <h3 className="font-heading text-xl text-[#f6f0e4]">Request received</h3>
-        <p className="font-sans text-[15px] leading-relaxed text-[#f6f0e4]/70">
-          Thank you for booking your {service.title.toLowerCase()}. We&apos;ll confirm your session by email
-          within 24 hours.
-        </p>
-      </div>
-    );
-  }
+    try {
+      const res = await fetch("/api/checkout", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          serviceSlug: service.slug,
+          name: values.name,
+          email: values.email,
+          phone: values.phone,
+          message: values.message,
+        }),
+      });
+
+      const data = await res.json();
+
+      if (!res.ok || !data.url) {
+        setErrorMessage(data?.error ?? "We couldn't start the payment process. Please try again.");
+        setIsSubmitting(false);
+        return;
+      }
+
+      // Full navigation to Stripe's hosted Checkout page. isSubmitting
+      // stays true through this redirect so the button shows a loading
+      // state until the browser actually leaves the page.
+      window.location.href = data.url;
+    } catch {
+      setErrorMessage("A network error occurred. Please check your connection and try again.");
+      setIsSubmitting(false);
+    }
+  };
 
   return (
     <form onSubmit={handleSubmit} className="flex flex-col gap-5">
@@ -105,28 +127,6 @@ export function BookingForm({ service }: { service: PremiumService }) {
           labelClassName={darkLabel}
         />
       </div>
-      <div className="grid gap-5 sm:grid-cols-2">
-        <Input
-          label="Preferred Date"
-          type="date"
-          name="preferredDate"
-          required
-          value={values.preferredDate}
-          onChange={update("preferredDate")}
-          className={cn(darkField, "[color-scheme:dark]")}
-          labelClassName={darkLabel}
-        />
-        <Input
-          label="Preferred Time"
-          type="time"
-          name="preferredTime"
-          required
-          value={values.preferredTime}
-          onChange={update("preferredTime")}
-          className={cn(darkField, "[color-scheme:dark]")}
-          labelClassName={darkLabel}
-        />
-      </div>
       <Textarea
         label="Message / Requirements"
         name="message"
@@ -136,8 +136,24 @@ export function BookingForm({ service }: { service: PremiumService }) {
         className={darkField}
         labelClassName={darkLabel}
       />
+
+      {errorMessage && (
+        <div
+          role="alert"
+          className="flex items-start gap-2.5 rounded-[12px] border border-[rgba(193,79,63,0.35)] bg-[rgba(193,79,63,0.08)] px-4 py-3"
+        >
+          <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-[#e0776a]" aria-hidden />
+          <p className="font-sans text-sm text-[#f6f0e4]/85">{errorMessage}</p>
+        </div>
+      )}
+
+      <p className="font-sans text-xs leading-relaxed text-[#f6f0e4]/45">
+        You&apos;ll be taken to Stripe to securely complete payment ({service.price} {service.currency}), then
+        choose your date and time.
+      </p>
+
       <StardustSubmitButton isLoading={isSubmitting} className="mt-2 w-full sm:w-fit">
-        {isSubmitting ? "Sending..." : "Continue"}
+        {isSubmitting ? "Redirecting to payment..." : `Continue to Payment · ${service.price}`}
       </StardustSubmitButton>
     </form>
   );

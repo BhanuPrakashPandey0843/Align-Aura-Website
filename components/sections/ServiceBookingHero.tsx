@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import { Container } from "@/components/common/Container";
@@ -102,7 +103,12 @@ export function ServiceBookingHero({ service }: { service: PremiumService }) {
                 </p>
               </div>
               <div className="relative">
-                <BookingForm service={service} />
+                {/* useSearchParams inside BookingForm needs a Suspense
+                    boundary so these statically-generated service pages
+                    can still prerender the rest of the hero. */}
+                <Suspense fallback={<div className="h-[420px]" aria-hidden />}>
+                  <BookingForm service={service} />
+                </Suspense>
               </div>
             </div>
           </FadeIn>

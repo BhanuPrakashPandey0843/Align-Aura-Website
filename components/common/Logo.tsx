@@ -14,7 +14,7 @@ export interface LogoProps {
 const SIZE_CLASSES: Record<NonNullable<LogoProps["size"]>, string> = {
   sm: "h-9 w-28",
   md: "h-12 w-36",
-  nav: "h-14 w-44 sm:h-16 sm:w-52",
+  nav: "h-16 w-52 sm:h-20 sm:w-64",
   lg: "h-20 w-56",
   xl: "h-24 w-64",
 };
@@ -39,7 +39,7 @@ export function Logo({ className, size = "md" }: LogoProps) {
         alt={SITE_NAME}
         fill
         priority
-        sizes="(max-width: 640px) 180px, (max-width: 1024px) 210px, 260px"
+        sizes="(max-width: 640px) 210px, (max-width: 1024px) 260px, 260px"
         className="object-contain object-left"
       />
     </Link>

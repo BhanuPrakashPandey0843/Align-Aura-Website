@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Mail, MapPin, Clock3, ShieldCheck, Sparkles, CalendarCheck } from "lucide-react";
-import { FaInstagram, FaFacebook, FaPinterest } from "react-icons/fa";
+import { FaInstagram, FaFacebook } from "react-icons/fa";
+import { SiGmail } from "react-icons/si";
 import { Container } from "@/components/common/Container";
 import { Logo } from "@/components/common/Logo";
 import { FadeIn } from "@/components/animations/FadeIn";
@@ -20,7 +21,7 @@ const CONTACT_LOCATION = "Location details coming soon";
 const SOCIAL_LINKS = [
   { icon: FaInstagram, label: "Instagram", href: "https://www.instagram.com/alignaura.co/" },
   { icon: FaFacebook, label: "Facebook", href: "#" },
-  { icon: FaPinterest, label: "Pinterest", href: "#" },
+  { icon: SiGmail, label: "Gmail", href: `mailto:${CONTACT_EMAIL}` },
 ];
 
 // Same destinations as the navbar (Home, About Us, What We Offer, Vedic

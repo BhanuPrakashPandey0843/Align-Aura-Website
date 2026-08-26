@@ -8,6 +8,7 @@ export const PUBLIC_ROUTES = {
   vastuConsultation: "/vastu-consultation",
   numerologyReadings: "/numerology-readings",
   numeroVastuReading: "/numero-vastu-reading",
+  bookingConfirmed: "/booking/confirmed",
   privacyPolicy: "/privacy-policy",
   termsOfService: "/terms-of-service",
 } as const;
