@@ -6,6 +6,7 @@ import { AboutPreview } from "@/components/sections/AboutPreview";
 import { WisdomPreview } from "@/components/sections/WisdomPreview";
 import { FinalCta } from "@/components/sections/FinalCta";
 import { PUBLIC_ROUTES } from "@/constants/routes";
+import { SECTION_IDS } from "@/constants/sections";
 
 export const metadata: Metadata = {
   title: "Home",
@@ -27,16 +28,29 @@ const HERO_SLIDES: HeroSlide[] = [
   },
 ];
 
+// Single-page homepage: every nav destination (Home, About Us, What We
+// Offer, Vedic Wisdom) is an anchor-scrollable section here — see
+// constants/sections.ts and components/navigation for the scroll-spy +
+// smooth-scroll wiring. Contact Us remains its own route (/contact),
+// since it carries a dedicated booking form.
 export default function HomePage() {
   return (
     <>
-      <HomeHero slides={HERO_SLIDES} />
+      <div id={SECTION_IDS.home} className="scroll-mt-[132px]">
+        <HomeHero slides={HERO_SLIDES} />
+      </div>
 
-      <AboutPreview />
+      <div id={SECTION_IDS.about} className="scroll-mt-[132px]">
+        <AboutPreview />
+      </div>
 
-      <PremiumServices />
+      <div id={SECTION_IDS.offer} className="scroll-mt-[132px]">
+        <PremiumServices />
+      </div>
 
-      <WisdomPreview />
+      <div id={SECTION_IDS.wisdom} className="scroll-mt-[132px]">
+        <WisdomPreview />
+      </div>
 
       <FinalCta />
     </>

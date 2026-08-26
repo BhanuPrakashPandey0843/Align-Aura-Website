@@ -79,12 +79,6 @@ export async function WisdomPreview() {
 
         <FadeIn className="mx-auto flex max-w-xl flex-col items-center gap-5 pt-4 text-center">
           <BeadDivider />
-          <h3 className="font-heading text-[24px] text-foreground sm:text-[28px]">
-            Explore the AlignAura Journal
-          </h3>
-          <p className="font-sans text-[15px] leading-relaxed text-muted-foreground">
-            Discover more insights on Vastu, Numerology and living in alignment.
-          </p>
           <Link href={PUBLIC_ROUTES.blog} className={buttonVariants({ variant: "outline", size: "lg", className: "mt-1" })}>
             View All Articles
             <span aria-hidden className="ml-1">→</span>

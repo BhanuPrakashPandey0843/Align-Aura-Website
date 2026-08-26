@@ -1,24 +1,29 @@
 "use client";
 
-import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { cn } from "@/lib/utils";
 import { PUBLIC_NAV_LINKS } from "@/constants/nav-links";
+import { SECTION_ORDER } from "@/constants/sections";
+import { useScrollSpy } from "@/hooks/useScrollSpy";
+import { SectionNavLink } from "@/components/navigation/SectionNavLink";
 
 export function DesktopNav() {
   const pathname = usePathname();
+  const isHome = pathname === "/";
+  const activeSection = useScrollSpy(SECTION_ORDER);
 
   return (
     <nav aria-label="Primary" className="hidden items-center gap-7 lg:flex xl:gap-9">
       {PUBLIC_NAV_LINKS.map((link) => {
-        const isActive =
-          link.href === "/" ? pathname === "/" : pathname?.startsWith(link.href);
+        const isActive = link.sectionId
+          ? isHome && activeSection === link.sectionId
+          : pathname?.startsWith(link.href);
 
         return (
-          <Link
-            key={link.href}
-            href={link.href}
-            aria-current={isActive ? "page" : undefined}
+          <SectionNavLink
+            key={link.label}
+            link={link}
+            isActive={!!isActive}
             className={cn(
               "group relative whitespace-nowrap py-2 font-sans text-[12.5px] font-semibold uppercase tracking-[0.14em] transition-colors",
               isActive ? "text-primary-light" : "text-foreground/80 hover:text-primary-light"
@@ -32,7 +37,7 @@ export function DesktopNav() {
                 isActive && "scale-x-100"
               )}
             />
-          </Link>
+          </SectionNavLink>
         );
       })}
     </nav>

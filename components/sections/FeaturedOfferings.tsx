@@ -76,12 +76,12 @@ export function FeaturedOfferings() {
           ))}
         </FadeInStagger>
 
-        <Link
-          href={PUBLIC_ROUTES.whatWeOffer}
+        <a
+          href="#offer"
           className={buttonVariants({ variant: "outline", size: "lg", className: "mx-auto w-fit" })}
         >
           View all offerings
-        </Link>
+        </a>
       </div>
     </PlaceholderSection>
   );

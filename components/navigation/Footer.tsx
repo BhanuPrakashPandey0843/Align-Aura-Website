@@ -6,8 +6,10 @@ import { Logo } from "@/components/common/Logo";
 import { FadeIn } from "@/components/animations/FadeIn";
 import { NewsletterForm } from "@/components/forms/NewsletterForm";
 import { BackToTop } from "@/components/navigation/BackToTop";
+import { SectionNavLink } from "@/components/navigation/SectionNavLink";
 import { buttonVariants } from "@/components/ui/Button";
 import { PUBLIC_ROUTES } from "@/constants/routes";
+import { PUBLIC_NAV_LINKS } from "@/constants/nav-links";
 import { StarField } from "@/components/common/StarField";
 import { SITE_NAME } from "@/constants/nav-links";
 import { cn } from "@/lib/utils";
@@ -21,13 +23,9 @@ const SOCIAL_LINKS = [
   { icon: FaPinterest, label: "Pinterest", href: "#" },
 ];
 
-const COMPANY_LINKS = [
-  { label: "Home", href: PUBLIC_ROUTES.home },
-  { label: "Who We Are", href: PUBLIC_ROUTES.whoWeAre },
-  { label: "What We Offer", href: PUBLIC_ROUTES.whatWeOffer },
-  { label: "Vedic Wisdom", href: PUBLIC_ROUTES.vedicWisdom },
-  { label: "Contact Us", href: PUBLIC_ROUTES.contact },
-];
+// Same destinations as the navbar (Home, About Us, What We Offer, Vedic
+// Wisdom scroll to homepage sections; Contact Us is a real route).
+const COMPANY_LINKS = PUBLIC_NAV_LINKS;
 
 const LEGAL_LINKS = [
   { label: "Privacy Policy", href: PUBLIC_ROUTES.privacyPolicy },
@@ -115,9 +113,10 @@ export function Footer() {
               </h3>
               <ul className="flex flex-col gap-2.5">
                 {COMPANY_LINKS.map((link) => (
-                  <li key={link.href}>
-                    <Link
-                      href={link.href}
+                  <li key={link.label}>
+                    <SectionNavLink
+                      link={link}
+                      isActive={false}
                       className="group inline-flex items-center gap-2.5 font-sans text-[15px] font-light text-white/70 transition-all duration-300 hover:text-white"
                     >
                       <span
@@ -127,7 +126,7 @@ export function Footer() {
                       <span className="transition-transform duration-300 group-hover:translate-x-1">
                         {link.label}
                       </span>
-                    </Link>
+                    </SectionNavLink>
                   </li>
                 ))}
               </ul>

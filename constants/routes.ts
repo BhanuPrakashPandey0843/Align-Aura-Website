@@ -3,10 +3,7 @@
 
 export const PUBLIC_ROUTES = {
   home: "/",
-  whoWeAre: "/who-we-are",
-  whatWeOffer: "/what-we-offer",
   blog: "/blog",
-  vedicWisdom: "/vedic-wisdom",
   contact: "/contact",
   vastuConsultation: "/vastu-consultation",
   numerologyReadings: "/numerology-readings",

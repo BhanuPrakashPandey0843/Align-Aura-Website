@@ -7,13 +7,18 @@ import { motion } from "motion/react";
 import { cn } from "@/lib/utils";
 import { PUBLIC_NAV_LINKS } from "@/constants/nav-links";
 import { PUBLIC_ROUTES } from "@/constants/routes";
+import { SECTION_ORDER } from "@/constants/sections";
+import { useScrollSpy } from "@/hooks/useScrollSpy";
 import { useDisclosure } from "@/hooks/useDisclosure";
 import { Drawer } from "@/components/ui/Drawer";
 import { buttonVariants } from "@/components/ui/Button";
+import { SectionNavLink } from "@/components/navigation/SectionNavLink";
 
 export function MobileNav() {
   const { isOpen, open, close } = useDisclosure();
   const pathname = usePathname();
+  const isHome = pathname === "/";
+  const activeSection = useScrollSpy(SECTION_ORDER);
 
   return (
     <div className="lg:hidden">
@@ -43,26 +48,28 @@ export function MobileNav() {
           variants={{ visible: { transition: { staggerChildren: 0.05, delayChildren: 0.1 } } }}
         >
           {PUBLIC_NAV_LINKS.map((link) => {
-            const isActive =
-              link.href === "/" ? pathname === "/" : pathname?.startsWith(link.href);
+            const isActive = link.sectionId
+              ? isHome && activeSection === link.sectionId
+              : pathname?.startsWith(link.href);
             return (
               <motion.div
-                key={link.href}
+                key={link.label}
                 variants={{
                   hidden: { opacity: 0, x: 16 },
                   visible: { opacity: 1, x: 0 },
                 }}
               >
-                <Link
-                  href={link.href}
-                  onClick={close}
+                <SectionNavLink
+                  link={link}
+                  isActive={!!isActive}
+                  onNavigate={close}
                   className={cn(
                     "block rounded-[14px] px-3 py-3 font-sans text-base font-medium transition-colors",
                     isActive ? "text-primary-light" : "text-foreground hover:text-primary-light"
                   )}
                 >
                   {link.label}
-                </Link>
+                </SectionNavLink>
               </motion.div>
             );
           })}

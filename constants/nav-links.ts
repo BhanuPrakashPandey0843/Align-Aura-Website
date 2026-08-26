@@ -1,13 +1,15 @@
 import type { NavLink } from "@/types/nav";
 import { PUBLIC_ROUTES } from "@/constants/routes";
+import { SECTION_IDS } from "@/constants/sections";
 
-// Client-approved primary navigation: Home, About Us, What We Offer,
-// Vedic Wisdom (represents the blog/journal content), Contact Us.
+// Single-page navigation: Home, About Us, What We Offer, and Vedic
+// Wisdom all scroll to sections on the homepage. Contact Us stays a
+// standalone route (with its own booking form), so it's a normal link.
 export const PUBLIC_NAV_LINKS: NavLink[] = [
-  { label: "Home", href: PUBLIC_ROUTES.home },
-  { label: "About Us", href: PUBLIC_ROUTES.whoWeAre },
-  { label: "What We Offer", href: PUBLIC_ROUTES.whatWeOffer },
-  { label: "Vedic Wisdom", href: PUBLIC_ROUTES.vedicWisdom },
+  { label: "Home", href: "/", sectionId: SECTION_IDS.home },
+  { label: "About Us", href: `/#${SECTION_IDS.about}`, sectionId: SECTION_IDS.about },
+  { label: "What We Offer", href: `/#${SECTION_IDS.offer}`, sectionId: SECTION_IDS.offer },
+  { label: "Vedic Wisdom", href: `/#${SECTION_IDS.wisdom}`, sectionId: SECTION_IDS.wisdom },
   { label: "Contact Us", href: PUBLIC_ROUTES.contact },
 ];
 
