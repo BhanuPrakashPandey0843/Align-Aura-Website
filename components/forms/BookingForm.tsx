@@ -34,7 +34,7 @@ const INITIAL_VALUES: BookingFormValues = {
 // Real flow: submitting this form creates a Stripe Checkout Session
 // (via /api/checkout) for the selected service and redirects the browser
 // to Stripe's hosted payment page. On success, Stripe redirects back to
-// /booking/confirmed, which verifies the payment server-side and shows
+// /booking/success, which verifies the payment server-side and shows
 // the Calendly scheduler. Date/time are picked there, in Calendly — not
 // in this form — so there's exactly one scheduling step, after payment.
 export function BookingForm({ service }: { service: PremiumService }) {

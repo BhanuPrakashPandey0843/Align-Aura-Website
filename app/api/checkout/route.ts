@@ -80,7 +80,7 @@ export async function POST(request: NextRequest) {
         customerPhone: phone ?? "",
         customerMessage: message ?? "",
       },
-      success_url: `${origin}/booking/confirmed?session_id={CHECKOUT_SESSION_ID}`,
+      success_url: `${origin}/booking/success?session_id={CHECKOUT_SESSION_ID}`,
       cancel_url: `${origin}${service.href}?checkout=cancelled`,
     });
 

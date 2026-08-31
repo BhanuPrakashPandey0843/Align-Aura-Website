@@ -1,11 +1,15 @@
-import type { Metadata } from "next";
-import { BookingConfirmed } from "@/components/sections/BookingConfirmed";
+import { redirect } from "next/navigation";
 
-export const metadata: Metadata = {
-  title: "Booking Confirmed",
-  description: "Your payment was successful — schedule your session.",
-};
-
-export default function BookingConfirmedPage() {
-  return <BookingConfirmed />;
+// Legacy path. The live route is now /booking/success — this only exists
+// so any stale/cached links to /booking/confirmed don't dead-end in a 404.
+// Preserves the session_id query param so verification still works.
+export default async function LegacyBookingConfirmedPage({
+  searchParams,
+}: {
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
+}) {
+  const params = await searchParams;
+  const sessionId = params.session_id;
+  const query = sessionId ? `?session_id=${encodeURIComponent(String(sessionId))}` : "";
+  redirect(`/booking/success${query}`);
 }
