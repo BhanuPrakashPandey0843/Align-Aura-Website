@@ -23,7 +23,7 @@ export function ServiceBookingHero({ service }: { service: PremiumService }) {
   const Motif = MOTIFS[service.motif];
 
   return (
-    <section className="relative overflow-hidden bg-[linear-gradient(180deg,#0a1d19_0%,#0d2822_45%,#091815_100%)] py-24 sm:py-32">
+    <section className="relative overflow-hidden bg-[linear-gradient(180deg,#0a1d19_0%,#0d2822_45%,#091815_100%)] py-20 sm:py-28 lg:py-32">
       {/* atmosphere */}
       <div
         aria-hidden
@@ -91,7 +91,7 @@ export function ServiceBookingHero({ service }: { service: PremiumService }) {
 
           {/* ============ right: booking form panel ============ */}
           <FadeIn delay={0.1}>
-            <div className="relative overflow-hidden rounded-[28px] border border-[rgba(219,169,86,0.22)] bg-white/[0.04] p-7 shadow-[inset_0_1px_0_rgba(255,255,255,0.06),0_30px_60px_-20px_rgba(0,0,0,0.6)] backdrop-blur-xl sm:p-9">
+            <div className="relative overflow-hidden rounded-[28px] border border-[rgba(219,169,86,0.22)] bg-white/[0.04] p-6 shadow-[inset_0_1px_0_rgba(255,255,255,0.06),0_30px_60px_-20px_rgba(0,0,0,0.6)] backdrop-blur-xl sm:p-7 lg:p-9">
               <div
                 aria-hidden
                 className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_70%_60%_at_20%_0%,rgba(63,210,176,0.1),transparent_60%)]"

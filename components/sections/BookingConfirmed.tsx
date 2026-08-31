@@ -44,7 +44,7 @@ async function verifySession(sessionId: string): Promise<VerifyState> {
 // between different layouts.
 function ConfirmedShell({ children }: { children: React.ReactNode }) {
   return (
-    <section className="relative overflow-hidden bg-[linear-gradient(180deg,#0a1d19_0%,#0d2822_45%,#091815_100%)] py-24 sm:py-32">
+    <section className="relative overflow-hidden bg-[linear-gradient(180deg,#0a1d19_0%,#0d2822_45%,#091815_100%)] py-20 sm:py-28 lg:py-32">
       <div
         aria-hidden
         className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_80%_60%_at_50%_-10%,rgba(63,210,176,0.16),transparent_60%)]"
@@ -147,11 +147,11 @@ function ScheduleState({ customerName, customerEmail, serviceTitle }: { customer
       </p>
 
       <FadeIn className="w-full">
-        <div className="relative w-full overflow-hidden rounded-[28px] border border-[rgba(219,169,86,0.22)] bg-white/[0.04] shadow-[inset_0_1px_0_rgba(255,255,255,0.06),0_30px_60px_-20px_rgba(0,0,0,0.6)]">
+        <div className="relative w-full overflow-hidden rounded-[20px] border border-[rgba(219,169,86,0.22)] bg-white/[0.04] shadow-[inset_0_1px_0_rgba(255,255,255,0.06),0_30px_60px_-20px_rgba(0,0,0,0.6)] sm:rounded-[28px]">
           <InlineWidget
             url={CALENDLY_URL}
             prefill={{ name: customerName, email: customerEmail }}
-            styles={{ height: "700px", width: "100%" }}
+            styles={{ height: "min(700px, 85vh)", width: "100%" }}
             pageSettings={{ hideGdprBanner: true }}
           />
         </div>
