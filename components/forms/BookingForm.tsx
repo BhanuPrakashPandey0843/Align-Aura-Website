@@ -7,6 +7,7 @@ import { AlertCircle } from "lucide-react";
 import { Input } from "@/components/ui/Input";
 import { Textarea } from "@/components/ui/Textarea";
 import { StardustSubmitButton } from "@/components/ui/StardustButton";
+import { SUPPORT_EMAIL } from "@/constants/booking";
 import type { PremiumService } from "@/data/services";
 
 // Shared dark-surface field styling — merged over Input/Textarea's default
@@ -143,7 +144,13 @@ export function BookingForm({ service }: { service: PremiumService }) {
           className="flex items-start gap-2.5 rounded-[12px] border border-[rgba(193,79,63,0.35)] bg-[rgba(193,79,63,0.08)] px-4 py-3"
         >
           <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-[#e0776a]" aria-hidden />
-          <p className="font-sans text-sm text-[#f6f0e4]/85">{errorMessage}</p>
+          <p className="font-sans text-sm text-[#f6f0e4]/85">
+            {errorMessage} If this keeps happening, email us at{" "}
+            <a href={`mailto:${SUPPORT_EMAIL}`} className="underline underline-offset-2">
+              {SUPPORT_EMAIL}
+            </a>
+            .
+          </p>
         </div>
       )}
 

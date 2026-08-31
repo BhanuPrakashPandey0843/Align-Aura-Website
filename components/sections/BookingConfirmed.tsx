@@ -8,7 +8,7 @@ import { CheckCircle2, AlertTriangle, ArrowLeft } from "lucide-react";
 import { Container } from "@/components/common/Container";
 import { StarField } from "@/components/common/StarField";
 import { FadeIn } from "@/components/animations/FadeIn";
-import { CALENDLY_URL } from "@/constants/booking";
+import { CALENDLY_URL, SUPPORT_EMAIL } from "@/constants/booking";
 import { PUBLIC_ROUTES } from "@/constants/routes";
 
 type VerifyState =
@@ -77,8 +77,8 @@ function ErrorState({ message }: { message: string }) {
       <p className="max-w-md font-sans text-[15px] leading-relaxed text-[#f6f0e4]/70">{message}</p>
       <p className="font-sans text-[14px] text-[#f6f0e4]/55">
         If you were charged, please email us at{" "}
-        <a href="mailto:alignaurareadings@gmail.com" className="text-[#dba956] underline underline-offset-2">
-          alignaurareadings@gmail.com
+        <a href={`mailto:${SUPPORT_EMAIL}`} className="text-[#dba956] underline underline-offset-2">
+          {SUPPORT_EMAIL}
         </a>{" "}
         and we&apos;ll sort it out right away.
       </p>
@@ -103,6 +103,13 @@ function MissingSessionState() {
       <p className="max-w-md font-sans text-[15px] leading-relaxed text-[#f6f0e4]/70">
         This page confirms a booking after checkout. If you were sent here directly, please book a session
         first.
+      </p>
+      <p className="font-sans text-[14px] text-[#f6f0e4]/55">
+        If you believe this is a mistake or a payment didn&apos;t go through as expected, email us at{" "}
+        <a href={`mailto:${SUPPORT_EMAIL}`} className="text-[#dba956] underline underline-offset-2">
+          {SUPPORT_EMAIL}
+        </a>
+        .
       </p>
       <Link
         href={PUBLIC_ROUTES.home}

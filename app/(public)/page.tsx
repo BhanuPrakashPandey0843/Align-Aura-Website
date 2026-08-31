@@ -5,7 +5,6 @@ import { PremiumServices } from "@/components/sections/PremiumServices";
 import { AboutPreview } from "@/components/sections/AboutPreview";
 import { WisdomPreview } from "@/components/sections/WisdomPreview";
 import { FinalCta } from "@/components/sections/FinalCta";
-import { PUBLIC_ROUTES } from "@/constants/routes";
 import { SECTION_IDS } from "@/constants/sections";
 
 export const metadata: Metadata = {
@@ -23,7 +22,7 @@ const HERO_SLIDES: HeroSlide[] = [
     title: "Vastu and Numerology: Vedic Wisdom for Modern Life",
     description:
       "Drawn from ancient sciences, we offer spatial and numerical guidance for discerning seekers of clarity and excellence.",
-    primaryCta: { label: "Book a Consultation", href: PUBLIC_ROUTES.contact },
+    primaryCta: { label: "Book a Consultation", href: `/#${SECTION_IDS.offer}` },
     motif: "mandala",
   },
 ];

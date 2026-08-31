@@ -6,6 +6,7 @@ import { Card, CardContent } from "@/components/ui/Card";
 import { ContactForm } from "@/components/forms/ContactForm";
 import { FadeIn } from "@/components/animations/FadeIn";
 import { FadeInStagger, FadeInStaggerItem } from "@/components/animations/FadeInStagger";
+import { SUPPORT_EMAIL } from "@/constants/booking";
 
 export const metadata: Metadata = {
   title: "Contact Us",
@@ -16,8 +17,8 @@ const CONTACT_DETAILS = [
   {
     icon: Mail,
     label: "Email",
-    value: "alignaurareadings@gmail.com",
-    href: "mailto:alignaurareadings@gmail.com",
+    value: SUPPORT_EMAIL,
+    href: `mailto:${SUPPORT_EMAIL}`,
   },
   { icon: MapPin, label: "Location", value: "Location details coming soon" },
 ];

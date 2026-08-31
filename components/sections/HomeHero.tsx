@@ -8,6 +8,9 @@ import { ZodiacRing } from "@/components/common/ZodiacRing";
 import { HeroMedia } from "@/components/sections/HeroMedia";
 import { buttonVariants } from "@/components/ui/Button";
 import { useMediaQuery } from "@/hooks/useMediaQuery";
+import { useLenis } from "lenis/react";
+import { scrollToSection } from "@/lib/scrollToSection";
+import { SECTION_IDS } from "@/constants/sections";
 import type { HeroSlide } from "@/components/sections/HeroCarousel";
 
 export interface HomeHeroProps {
@@ -20,6 +23,7 @@ const AUTOPLAY_MS_DEFAULT = 6500;
 
 export function HomeHero({ slides, interval = AUTOPLAY_MS_DEFAULT }: HomeHeroProps) {
   const prefersReducedMotion = useMediaQuery("(prefers-reduced-motion: reduce)");
+  const lenis = useLenis();
   const [selectedIndex, setSelectedIndex] = React.useState(0);
   const [isHovering, setIsHovering] = React.useState(false);
   const sectionRef = React.useRef<HTMLElement | null>(null);
@@ -120,6 +124,12 @@ export function HomeHero({ slides, interval = AUTOPLAY_MS_DEFAULT }: HomeHeroPro
                 <div className="mt-1 flex flex-wrap items-center gap-4">
                   <Link
                     href={slide.primaryCta.href}
+                    onClick={(e) => {
+                      if (slide.primaryCta.href === `/#${SECTION_IDS.offer}` || slide.primaryCta.href === `#${SECTION_IDS.offer}`) {
+                        e.preventDefault();
+                        scrollToSection(SECTION_IDS.offer, lenis);
+                      }
+                    }}
                     className={buttonVariants({
                       size: "lg",
                       className: "rounded-full bg-accent px-8 hover:bg-accent/90",

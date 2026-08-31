@@ -30,7 +30,12 @@ export function getStripe(): Stripe {
 // Resolves the absolute site origin used to build Stripe's success_url /
 // cancel_url. Prefers an explicit env var (needed in production, where
 // there's no reliable request-derived origin behind some proxies);
-// falls back to the request's own origin in development.
+// falls back to the request's own origin in development. Trailing
+// slashes are stripped so callers can safely do `${origin}/path` without
+// risking a double slash (e.g. NEXT_PUBLIC_SITE_URL="https://x.com/"
+// would otherwise produce "https://x.com//path", which can break
+// routing on some hosts).
 export function getSiteUrl(requestOrigin?: string): string {
-  return process.env.NEXT_PUBLIC_SITE_URL || requestOrigin || "http://localhost:3000";
+  const raw = process.env.NEXT_PUBLIC_SITE_URL || requestOrigin || "http://localhost:3000";
+  return raw.replace(/\/+$/, "");
 }
