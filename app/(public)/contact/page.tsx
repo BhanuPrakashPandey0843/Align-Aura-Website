@@ -20,7 +20,7 @@ const CONTACT_DETAILS = [
     value: SUPPORT_EMAIL,
     href: `mailto:${SUPPORT_EMAIL}`,
   },
-  { icon: MapPin, label: "Location", value: "Location details coming soon" },
+  { icon: MapPin, label: "Location", value: "Serving clients across North America, India, Southeast Asia & the Middle East" },
 ];
 
 const OFFICE_HOURS = [

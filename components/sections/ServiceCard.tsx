@@ -78,7 +78,7 @@ export function ServiceCard({ service, index = 0 }: { service: PremiumService; i
           <div className="flex flex-wrap items-end justify-between gap-5">
             <div className="flex flex-col gap-1">
               <span className="font-sans text-[10px] font-semibold uppercase tracking-[0.28em] text-[#f6f0e4]/45">
-                Investment
+               
               </span>
               <div className="flex items-baseline gap-1.5">
                 <span className="text-gradient-gold font-heading text-[38px] leading-none">{service.price}</span>

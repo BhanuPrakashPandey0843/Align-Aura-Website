@@ -16,7 +16,7 @@ import { SITE_NAME } from "@/constants/nav-links";
 import { cn } from "@/lib/utils";
 
 const CONTACT_EMAIL = "alignaurareadings@gmail.com";
-const CONTACT_LOCATION = "Location details coming soon";
+const CONTACT_LOCATION = "Serving clients across North America, India, Southeast Asia & the Middle East";
 
 const SOCIAL_LINKS = [
   { icon: FaInstagram, label: "Instagram", href: "https://www.instagram.com/alignaura.co/" },

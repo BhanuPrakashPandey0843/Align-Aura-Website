@@ -34,7 +34,7 @@ export const PREMIUM_SERVICES: PremiumService[] = [
     price: "$75",
     priceValue: 75,
     currency: "CAD",
-    duration: "30 minutes",
+    duration: "1 Hour",
     motif: "vastu",
   },
   {
@@ -47,7 +47,7 @@ export const PREMIUM_SERVICES: PremiumService[] = [
     price: "$75",
     priceValue: 75,
     currency: "CAD",
-    duration: "30 minutes",
+    duration: "1 Hour",
     motif: "numerology",
   },
   {
@@ -60,7 +60,7 @@ export const PREMIUM_SERVICES: PremiumService[] = [
     price: "$90",
     priceValue: 90,
     currency: "CAD",
-    duration: "30 minutes",
+    duration: "1 Hour",
     motif: "numero-vastu",
   },
 ];
